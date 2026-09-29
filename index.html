@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lé Chai | Love in Every Sip</title>
+    <meta name="description" content="Love in Every Sip. Experience premium chai, delicious burgers, loaded fries, and authentic Malabar snacks at affordable prices. Welcome to Lé Chai.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#9A171B', // Deep Red from Logo
+                        brandLight: '#C81D22', // Slightly brighter red for hovers
+                        dark: '#0a0a0a',  // Deep Black
+                        light: '#ffffff', // Clean White
+                        graybg: '#f8f9fa',// Light gray for section contrast
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Outfit"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'brand': '0 4px 20px 0 rgba(154, 23, 27, 0.3)',
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        html, body {
+            background-color: #ffffff;
+            color: #0a0a0a;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Glassmorphism */
+        .glass-dark {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(154, 23, 27, 0.2);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9A171B;
+            border-radius: 4px;
+        }
+
+        /* Accordion Transitions */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        /* Hide Scrollbar for Carousels & Mobile Tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Menu Tab Transitions */
+        .menu-tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .menu-tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Order Modal Styles */
+        .order-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .order-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .step-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+            height: 100%;
+            width: 100%;
+        }
+        /* Mobile-friendly specific display types */
+        #step1.active {
+            display: block;
+        }
+        #step2.active {
+            display: flex;
+        }
+        
+        .menu-category-nav::-webkit-scrollbar {
+            height: 4px;
+        }
+        .menu-category-nav::-webkit-scrollbar-thumb {
+            background: #9A171B;
+            border-radius: 4px;
+        }
+        .menu-items-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .menu-items-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center w-full">
+            
+            <!-- LOGO SECTION -->
+            <a href="#" class="flex items-center z-50 relative group gap-3">
+                <img src="https://niyazio.com/wp-content/uploads/2026/03/Le-Chai.jpg" alt="Lé Chai Logo" class="h-12 md:h-14 object-contain rounded-md shadow-sm border border-white/10" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%239A171B\'/%3E%3Ctext x=\'50\' y=\'55\' font-family=\'serif\' font-size=\'40\' fill=\'white\' text-anchor=\'middle\'%3ELC%3C/text%3E%3C/svg%3E'">
+                <span class="font-bold text-2xl md:text-3xl tracking-tight leading-none text-white transition-colors drop-shadow-md">Lé Chai.</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-6 lg:space-x-8 text-white font-medium">
+                <a href="#about" class="hover:text-brand transition-colors">About</a>
+                <a href="#menu" class="hover:text-brand transition-colors">Menu</a>
+                <a href="#branches" class="hover:text-brand transition-colors">Branches</a>
+                <a href="#gallery" class="hover:text-brand transition-colors">Gallery</a>
+                <a href="#franchise" class="px-5 py-2 lg:px-6 lg:py-2.5 rounded-full bg-brand text-white hover:bg-white hover:text-brand transition-all duration-300 font-bold shadow-md">Franchise</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-3xl focus:outline-none bg-dark/80 p-1.5 rounded-md z-50 relative border border-white/20">
+                <i class="ph ph-list" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full glass-dark flex-col items-center py-8 space-y-6 md:hidden shadow-2xl transition-all duration-300">
+            <a href="#about" class="text-white hover:text-brand text-xl font-medium w-full text-center">About</a>
+            <a href="#menu" class="text-white hover:text-brand text-xl font-medium w-full text-center">Menu</a>
+            <a href="#branches" class="text-white hover:text-brand text-xl font-medium w-full text-center">Branches</a>
+            <a href="#gallery" class="text-white hover:text-brand text-xl font-medium w-full text-center">Gallery</a>
+            <a href="#franchise" class="bg-brand text-white font-bold px-8 py-3 rounded-full mt-4 text-lg shadow-brand">Apply for Franchise</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center bg-local md:bg-fixed bg-center bg-cover" style="background-image: url('https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130803.png'); background-color: #2a1112;">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-dark/95 via-dark/80 to-dark"></div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 w-full max-w-5xl mx-auto mt-16 md:mt-24">
+            <span class="inline-block py-1.5 px-4 border border-brand text-white font-bold tracking-[0.1em] md:tracking-[0.2em] uppercase mb-4 md:mb-6 reveal text-xs md:text-sm rounded-full bg-brand/90 backdrop-blur-sm shadow-brand">Love in Every Sip</span>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-serif font-bold text-white mb-4 md:mb-6 reveal delay-100 leading-[1.1] md:leading-tight">
+                Taste the <span class="text-brand">Premium</span><br class="hidden sm:block"> Café Experience
+            </h1>
+            
+            <p class="text-base sm:text-lg md:text-xl text-white/80 font-light mb-8 md:mb-10 reveal delay-200 max-w-2xl mx-auto px-2">
+                Indulge in our signature teas, loaded burgers, and authentic Malabar snacks. Luxury ambience meets pocket-friendly pricing at Lé Chai.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 px-4 sm:px-0 reveal delay-300 w-full sm:w-auto">
+                <a href="#menu" class="w-full sm:w-auto px-6 py-4 md:px-8 md:py-4 bg-brand text-white font-bold rounded-full hover:bg-white hover:text-brand transition-all duration-300 shadow-brand text-center">
+                    Explore Our Menu
+                </a>
+                <a href="#franchise" class="w-full sm:w-auto px-6 py-4 md:px-8 md:py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-dark transition-all duration-300 text-center">
+                    Partner With Us
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-brand hover:text-white transition-colors p-2 block">
+                <i class="ph ph-caret-down text-2xl md:text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="py-16 md:py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 md:w-64 md:h-64 bg-brand rounded-bl-full opacity-5 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                
+                <div class="relative reveal delay-200 order-2 lg:order-1 px-4 sm:px-0">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130747.png" alt="Cafe Experience" class="rounded-2xl shadow-2xl z-10 relative border-4 border-dark w-full object-cover aspect-video lg:aspect-[4/3]" onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80'">
+                    <div class="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 w-full h-full bg-brand rounded-2xl -z-0"></div>
+                </div>
+                
+                <div class="reveal order-1 lg:order-2">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-dark mb-4 md:mb-6 font-bold leading-tight">Luxury Feel.<br class="hidden sm:block"> <span class="text-brand italic">Everyday Prices.</span></h2>
+                    <p class="text-gray-600 mb-4 md:mb-6 leading-relaxed text-base md:text-lg">
+                        At Lé Chai, we believe that a premium café experience shouldn't come with a hefty price tag. We blend the rich heritage of authentic teas with the comforting bite of modern fast food and traditional Malabar snacks.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-base md:text-lg">
+                        Step into our aesthetically crafted spaces, designed for modern conversations, quick hangouts, and memorable bites. High-quality ingredients, impeccable hygiene, and affordable luxury—that is the Lé Chai promise.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                        <div class="flex items-center gap-4 bg-graybg p-3 rounded-xl border border-gray-100 hover:border-brand/30 transition-colors">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white text-2xl">
+                                <i class="ph-fill ph-wallet"></i>
+                            </div>
+                            <span class="font-bold text-dark text-sm md:text-base">Affordable Pricing</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-graybg p-3 rounded-xl border border-gray-100 hover:border-brand/30 transition-colors">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white text-2xl">
+                                <i class="ph-fill ph-armchair"></i>
+                            </div>
+                            <span class="font-bold text-dark text-sm md:text-base">Premium Ambience</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-graybg p-3 rounded-xl border border-gray-100 hover:border-brand/30 transition-colors">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white text-2xl">
+                                <i class="ph-fill ph-hamburger"></i>
+                            </div>
+                            <span class="font-bold text-dark text-sm md:text-base">Diverse Menu</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-graybg p-3 rounded-xl border border-gray-100 hover:border-brand/30 transition-colors">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-dark flex items-center justify-center text-white text-2xl">
+                                <i class="ph-fill ph-star"></i>
+                            </div>
+                            <span class="font-bold text-dark text-sm md:text-base">Top Quality</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Founders Section -->
+    <section class="py-16 md:py-24 bg-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
+            <div class="text-center mb-10 md:mb-16 reveal px-2">
+                <span class="text-brand tracking-widest uppercase text-xs md:text-sm font-bold">The Visionaries</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif mt-2 font-bold">Meet Our Founders</h2>
+                <div class="w-16 md:w-24 h-1 bg-brand mx-auto mt-4 md:mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
+                <!-- Founder 1 -->
+                <div class="bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl hover:-translate-y-2 hover:border-brand/50 transition-all duration-500 reveal shadow-soft group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 md:w-24 md:h-24 bg-brand/20 rounded-bl-full -z-10 group-hover:scale-150 transition-transform"></div>
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-2 md:border-4 border-brand transition-colors duration-500 mb-4 md:mb-6 relative bg-gray-800 z-10">
+                        <i class="ph ph-user text-4xl md:text-6xl text-white/30 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                        <img src="https://niyazio.com/wp-content/uploads/2026/01/IMG_20251203_102836.jpg" alt="Niyaz Muliyadka" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity relative z-20" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-serif text-center text-brand mb-1 font-bold">Niyaz Muliyadka</h3>
+                    <p class="text-center text-white/50 text-xs md:text-sm mb-4 md:mb-6 uppercase tracking-wider font-medium">Co-Founder</p>
+                    <p class="text-white/90 text-center italic font-light leading-relaxed text-sm md:text-base px-2">
+                        "We wanted to build a place that feels like luxury but is accessible to everyone. Lé Chai is our love letter to great food and inclusive café culture."
+                    </p>
+                </div>
+
+                <!-- Founder 2 -->
+                <div class="bg-white/5 border border-white/10 p-6 md:p-8 rounded-2xl hover:-translate-y-2 hover:border-brand/50 transition-all duration-500 reveal delay-100 md:delay-200 shadow-soft group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 md:w-24 md:h-24 bg-brand/20 rounded-bl-full -z-10 group-hover:scale-150 transition-transform"></div>
+                    <div class="w-24 h-24 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-2 md:border-4 border-brand transition-colors duration-500 mb-4 md:mb-6 relative bg-gray-800 z-10">
+                        <i class="ph ph-user text-4xl md:text-6xl text-white/30 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                        <img src="https://niyazio.com/wp-content/uploads/2026/03/Muzammil.jpeg" alt="Muzammil K" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity relative z-20" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-serif text-center text-brand mb-1 font-bold">Muzammil K</h3>
+                    <p class="text-center text-white/50 text-xs md:text-sm mb-4 md:mb-6 uppercase tracking-wider font-medium">Co-Founder</p>
+                    <p class="text-white/90 text-center italic font-light leading-relaxed text-sm md:text-base px-2">
+                        "From our signature blends to the hygiene standards in our kitchens, everything is built to ensure a premium experience for every customer who walks in."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Categorized Menu Section -->
+    <section id="menu" class="py-16 md:py-24 bg-graybg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <div class="text-center mb-8 md:mb-12 reveal">
+                <span class="text-brand tracking-widest uppercase text-xs md:text-sm font-bold">Our Offerings</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-dark mt-2 font-bold">Premium Taste, Affordable Prices</h2>
+            </div>
+
+            <!-- Mobile-Friendly Scrollable Menu Tabs -->
+            <div class="flex overflow-x-auto md:flex-wrap justify-start md:justify-center gap-3 mb-10 reveal delay-100 no-scrollbar snap-x w-full py-2 px-1">
+                <button class="menu-tab-btn active whitespace-nowrap flex-shrink-0 snap-center px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-brand text-white font-bold transition-all shadow-md border-2 border-brand text-sm md:text-base" data-target="tab-cold-coffee">Cold Coffee</button>
+                <button class="menu-tab-btn whitespace-nowrap flex-shrink-0 snap-center px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-white text-dark font-bold hover:bg-brand/10 hover:text-brand transition-all shadow-md border-2 border-transparent text-sm md:text-base" data-target="tab-milkshakes">Milkshakes</button>
+                <button class="menu-tab-btn whitespace-nowrap flex-shrink-0 snap-center px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-white text-dark font-bold hover:bg-brand/10 hover:text-brand transition-all shadow-md border-2 border-transparent text-sm md:text-base" data-target="tab-fried-chicken">Fried Chicken</button>
+                <button class="menu-tab-btn whitespace-nowrap flex-shrink-0 snap-center px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-white text-dark font-bold hover:bg-brand/10 hover:text-brand transition-all shadow-md border-2 border-transparent text-sm md:text-base" data-target="tab-burgers">Burgers</button>
+                <button class="menu-tab-btn whitespace-nowrap flex-shrink-0 snap-center px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-white text-dark font-bold hover:bg-brand/10 hover:text-brand transition-all shadow-md border-2 border-transparent text-sm md:text-base" data-target="tab-pizza">Pizzas</button>
+            </div>
+
+            <!-- Tab Content: Cold Coffee -->
+            <div id="tab-cold-coffee" class="menu-tab-content active reveal delay-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-dark text-white rounded-2xl overflow-hidden shadow-brand border border-brand transition-all group relative sm:col-span-2 lg:col-span-1">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-800">
+                            <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130803.png" alt="Frappe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-dark/20"></div>
+                        </div>
+                        <div class="p-5 md:p-6 relative">
+                            <div class="absolute -right-4 -bottom-4 text-white/5 text-7xl md:text-8xl"><i class="ph-fill ph-star"></i></div>
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-brand mb-2 relative z-10">Frappe</h3>
+                            <p class="text-white font-bold text-lg relative z-10">₹140</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Hazelnut Frappe" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Hazelnut Frappe</h3>
+                            <p class="text-brand font-bold text-lg">₹140</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Brownie Shots" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Brownie Shots</h3>
+                            <p class="text-brand font-bold text-lg">₹160</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Milkshakes -->
+            <div id="tab-milkshakes" class="menu-tab-content reveal delay-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1553177595-4de2bb0842b9?auto=format&fit=crop&w=600&q=80" alt="Chikku Milkshake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Chikku Milkshake</h3>
+                            <p class="text-brand font-bold text-lg">₹90</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=600&q=80" alt="Mango Milkshake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Mango Milkshake</h3>
+                            <p class="text-brand font-bold text-lg">₹100</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Dry Fruits Shake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Dry Fruits Shake</h3>
+                            <p class="text-brand font-bold text-lg">₹120</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Fried Chicken -->
+            <div id="tab-fried-chicken" class="menu-tab-content reveal delay-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" alt="Fried Chicken 1 Piece" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Fried Chicken 1 Piece</h3>
+                            <p class="text-brand font-bold text-lg">₹90</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" alt="Snack Meal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Snack Meal</h3>
+                            <p class="text-brand font-bold text-lg">₹190</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:border-brand/50 hover:shadow-lg transition-all group">
+                        <div class="h-40 md:h-48 overflow-hidden relative bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80" alt="Dinner Meal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 md:p-6">
+                            <h3 class="font-serif text-lg md:text-xl font-bold text-dark group-hover:text-brand transition-colors mb-2">Dinner Meal</h3>
+                            <p class="text-brand font-bold text-lg">₹360</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Burgers -->
+            <div id="tab-burgers" class="menu-tab-content reveal delay-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Classic Chicken Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">Classic Chicken Burger</h4>
+                            <p class="text-brand font-bold text-lg mt-1">₹120</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Zinger Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">Zinger Burger</h4>
+                            <p class="text-brand font-bold text-lg mt-1">₹160</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="BBQ Chicken Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">BBQ Chicken Burger</h4>
+                            <p class="text-brand font-bold text-lg mt-1">₹180</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Monster Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">Monster Burger</h4>
+                            <p class="text-brand font-bold text-lg mt-1">₹380</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Pizzas -->
+            <div id="tab-pizza" class="menu-tab-content reveal delay-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="BBQ Chicken Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">BBQ Chicken Pizza</h4>
+                            <p class="text-brand font-bold text-lg mt-1">From ₹260</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Peri Peri Chicken Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">Peri Peri Chicken Pizza</h4>
+                            <p class="text-brand font-bold text-lg mt-1">From ₹290</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group sm:col-span-2 lg:col-span-1">
+                        <div class="h-40 md:h-48 bg-gray-200 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Margherita Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 md:p-5">
+                            <h4 class="font-bold text-base md:text-lg text-dark group-hover:text-brand transition-colors">Margherita Pizza</h4>
+                            <p class="text-brand font-bold text-lg mt-1">From ₹300</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Branches -->
+    <section id="branches" class="py-16 md:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <div class="text-center mb-10 md:mb-16 reveal px-2">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-dark mb-3 md:mb-4 font-bold">Our Locations</h2>
+                <p class="text-gray-500 text-sm md:text-base max-w-2xl mx-auto">Find your nearest Lé Chai and step into a world of exquisite taste and comfort.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Branch -->
+                <div class="border-2 border-gray-100 rounded-2xl p-6 md:p-8 hover:border-brand hover:shadow-xl transition-all duration-300 reveal bg-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-brand rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500 opacity-5"></div>
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-dark rounded-full flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6 shadow-md">
+                        <i class="ph-fill ph-map-pin"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-serif text-dark mb-2 font-bold group-hover:text-brand transition-colors">Bangalore</h3>
+                    <p class="text-gray-500 mb-4 text-xs md:text-sm leading-relaxed">123, Indiranagar 100ft Road,<br>Bengaluru, Karnataka 560038</p>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-dark font-bold mb-4 md:mb-6">
+                        <i class="ph-fill ph-clock text-brand text-base md:text-lg"></i>
+                        <span>9:00 AM - 11:00 PM</span>
+                    </div>
+                    <a href="#" class="text-dark font-bold text-xs md:text-sm hover:text-brand flex items-center gap-1 transition-colors">Get Directions <i class="ph ph-arrow-up-right"></i></a>
+                </div>
+                <!-- Branch -->
+                <div class="border-2 border-gray-100 rounded-2xl p-6 md:p-8 hover:border-brand hover:shadow-xl transition-all duration-300 reveal delay-100 bg-white relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-brand rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500 opacity-5"></div>
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-dark rounded-full flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6 shadow-md">
+                        <i class="ph-fill ph-map-pin"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-serif text-dark mb-2 font-bold group-hover:text-brand transition-colors">Mangalore</h3>
+                    <p class="text-gray-500 mb-4 text-xs md:text-sm leading-relaxed">45, Balmatta Road, Hampankatta,<br>Mangaluru, Karnataka 575001</p>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-dark font-bold mb-4 md:mb-6">
+                        <i class="ph-fill ph-clock text-brand text-base md:text-lg"></i>
+                        <span>8:00 AM - 10:30 PM</span>
+                    </div>
+                    <a href="#" class="text-dark font-bold text-xs md:text-sm hover:text-brand flex items-center gap-1 transition-colors">Get Directions <i class="ph ph-arrow-up-right"></i></a>
+                </div>
+                <!-- Branch -->
+                <div class="border-2 border-gray-100 rounded-2xl p-6 md:p-8 hover:border-brand hover:shadow-xl transition-all duration-300 reveal delay-200 bg-white relative overflow-hidden group sm:col-span-2 lg:col-span-1">
+                    <div class="absolute top-0 right-0 w-24 h-24 md:w-32 md:h-32 bg-brand rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500 opacity-5"></div>
+                    <div class="w-12 h-12 md:w-14 md:h-14 bg-dark rounded-full flex items-center justify-center text-white text-xl md:text-2xl mb-4 md:mb-6 shadow-md">
+                        <i class="ph-fill ph-map-pin"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-serif text-dark mb-2 font-bold group-hover:text-brand transition-colors">Puttur</h3>
+                    <p class="text-gray-500 mb-4 text-xs md:text-sm leading-relaxed">Main Road, Near Bus Stand,<br>Puttur, Karnataka 574201</p>
+                    <div class="flex items-center gap-2 text-xs md:text-sm text-dark font-bold mb-4 md:mb-6">
+                        <i class="ph-fill ph-clock text-brand text-base md:text-lg"></i>
+                        <span>8:30 AM - 10:00 PM</span>
+                    </div>
+                    <a href="#" class="text-dark font-bold text-xs md:text-sm hover:text-brand flex items-center gap-1 transition-colors">Get Directions <i class="ph ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Franchise Section (Parallax Fallback for Mobile) -->
+    <section id="franchise" class="py-20 md:py-32 relative bg-cover bg-center md:bg-fixed" style="background-image: url('https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130653.png'); background-color: #2a1112;">
+        <div class="absolute inset-0 bg-dark/90"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center w-full">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-4 md:mb-6 reveal font-bold leading-tight">Join the Lé Chai Family</h2>
+            <p class="text-sm sm:text-base md:text-lg text-white/80 mb-8 md:mb-12 reveal delay-100 leading-relaxed px-2">
+                Become a franchise partner with a brand that combines a highly profitable cafe model with affordable premium offerings. Start your journey today!
+            </p>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12 reveal delay-200">
+                <div class="text-center p-4 md:p-5 rounded-xl glass-dark border border-white/5 shadow-xl">
+                    <i class="ph-fill ph-trend-up text-3xl md:text-4xl text-brand mb-2 md:mb-3 drop-shadow-md"></i>
+                    <h4 class="text-white font-bold text-[10px] md:text-sm uppercase tracking-wide">High ROI</h4>
+                </div>
+                <div class="text-center p-4 md:p-5 rounded-xl glass-dark border border-white/5 shadow-xl">
+                    <i class="ph-fill ph-shield-check text-3xl md:text-4xl text-brand mb-2 md:mb-3 drop-shadow-md"></i>
+                    <h4 class="text-white font-bold text-[10px] md:text-sm uppercase tracking-wide">Brand Support</h4>
+                </div>
+                <div class="text-center p-4 md:p-5 rounded-xl glass-dark border border-white/5 shadow-xl">
+                    <i class="ph-fill ph-chalkboard-teacher text-3xl md:text-4xl text-brand mb-2 md:mb-3 drop-shadow-md"></i>
+                    <h4 class="text-white font-bold text-[10px] md:text-sm uppercase tracking-wide">Full Training</h4>
+                </div>
+                <div class="text-center p-4 md:p-5 rounded-xl glass-dark border border-white/5 shadow-xl">
+                    <i class="ph-fill ph-megaphone text-3xl md:text-4xl text-brand mb-2 md:mb-3 drop-shadow-md"></i>
+                    <h4 class="text-white font-bold text-[10px] md:text-sm uppercase tracking-wide">Marketing Help</h4>
+                </div>
+            </div>
+
+            <a href="#enquiry" class="inline-block px-8 py-3.5 md:px-10 md:py-4 bg-brand text-white font-bold rounded-full hover:bg-white hover:text-brand transition-colors duration-300 reveal delay-300 shadow-brand text-sm md:text-lg w-full sm:w-auto">
+                Apply for Franchise Now
+            </a>
+        </div>
+    </section>
+
+    <!-- 7 & 8. Rules & T&C Section -->
+    <section class="py-16 md:py-24 bg-graybg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 w-full">
+            
+            <!-- Rules & Regulations (Accordion) -->
+            <div class="reveal w-full">
+                <h3 class="text-2xl md:text-3xl font-serif text-dark mb-6 md:mb-8 flex items-center gap-2 md:gap-3 font-bold">
+                    <i class="ph-fill ph-book-open text-brand text-3xl md:text-4xl"></i> Rules & Regs
+                </h3>
+                <div class="space-y-3 md:space-y-4">
+                    <div class="border border-dark/10 rounded-xl bg-white overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-4 md:px-6 py-3 md:py-4 font-bold text-dark flex justify-between items-center focus:outline-none text-sm md:text-base hover:text-brand transition-colors" onclick="toggleAccordion(this)">
+                            Hygiene Policy
+                            <i class="ph ph-caret-down text-brand transition-transform duration-300 text-lg md:text-xl flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50 px-4 md:px-6 text-gray-600 text-xs md:text-sm">
+                            <p class="py-3 md:py-4 border-t border-gray-100">We maintain the highest standards of cleanliness. Kitchens are sanitized hourly, and staff follow strict health protocols to ensure your safety and well-being.</p>
+                        </div>
+                    </div>
+                    <div class="border border-dark/10 rounded-xl bg-white overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-4 md:px-6 py-3 md:py-4 font-bold text-dark flex justify-between items-center focus:outline-none text-sm md:text-base hover:text-brand transition-colors" onclick="toggleAccordion(this)">
+                            Customer Guidelines
+                            <i class="ph ph-caret-down text-brand transition-transform duration-300 text-lg md:text-xl flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50 px-4 md:px-6 text-gray-600 text-xs md:text-sm">
+                            <p class="py-3 md:py-4 border-t border-gray-100">Please respect personal space. Outside food and drinks are strictly prohibited inside the café premises to maintain our quality standards.</p>
+                        </div>
+                    </div>
+                    <div class="border border-dark/10 rounded-xl bg-white overflow-hidden shadow-sm">
+                        <button class="w-full text-left px-4 md:px-6 py-3 md:py-4 font-bold text-dark flex justify-between items-center focus:outline-none text-sm md:text-base hover:text-brand transition-colors" onclick="toggleAccordion(this)">
+                            Café Behavior Rules
+                            <i class="ph ph-caret-down text-brand transition-transform duration-300 text-lg md:text-xl flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50 px-4 md:px-6 text-gray-600 text-xs md:text-sm">
+                            <p class="py-3 md:py-4 border-t border-gray-100">We foster a peaceful environment. Kindly keep voice volumes moderate and use headphones when listening to audio or taking extended calls.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="reveal delay-100 lg:delay-200 w-full">
+                <h3 class="text-2xl md:text-3xl font-serif text-dark mb-6 md:mb-8 flex items-center gap-2 md:gap-3 font-bold">
+                    <i class="ph-fill ph-scales text-brand text-3xl md:text-4xl"></i> Terms
+                </h3>
+                <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-dark/10 text-gray-600">
+                    <h4 class="text-dark font-bold mb-1 md:mb-2 text-base md:text-lg">Website Usage</h4>
+                    <p class="mb-4 md:mb-6 text-xs md:text-sm leading-relaxed">By accessing this website, you agree to be bound by these terms. Content is for general information and subject to change without notice.</p>
+                    
+                    <h4 class="text-dark font-bold mb-1 md:mb-2 text-base md:text-lg">Customer Responsibilities</h4>
+                    <p class="mb-4 md:mb-6 text-xs md:text-sm leading-relaxed">Users agree to provide accurate information when filling out the franchise or contact forms. Spamming or malicious behavior is strictly prohibited.</p>
+                    
+                    <h4 class="text-dark font-bold mb-1 md:mb-2 text-base md:text-lg">Company Rights</h4>
+                    <p class="text-xs md:text-sm leading-relaxed">Lé Chai reserves the right to modify the menu, pricing, franchise terms, and operations at our sole discretion. Trademarks are property of Lé Chai.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 9. Gallery Section -->
+    <section id="gallery" class="py-16 md:py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+            <div class="text-center mb-10 md:mb-16 reveal px-2">
+                <span class="text-brand tracking-widest uppercase text-xs md:text-sm font-bold">Visuals</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-white mt-2 font-bold">The Lé Chai Experience</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 reveal delay-100">
+                <div class="aspect-square overflow-hidden rounded-lg md:rounded-xl cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130638.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 md:opacity-80 group-hover:opacity-100" alt="Cafe Ambience" onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=400&q=80'">
+                    <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg md:rounded-xl cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130557.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 md:opacity-80 group-hover:opacity-100" alt="Burgers and Fries" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80'">
+                    <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg md:rounded-xl cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130614.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 md:opacity-80 group-hover:opacity-100" alt="Premium Tea" onerror="this.src='https://images.unsplash.com/photo-1576092762791-dd9e2220abd1?auto=format&fit=crop&w=400&q=80'">
+                    <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-lg md:rounded-xl cursor-pointer group relative" onclick="openLightbox(this)">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130540.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 md:opacity-80 group-hover:opacity-100" alt="Desserts" onerror="this.src='https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80'">
+                    <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="fixed inset-0 z-[100] bg-dark/95 hidden flex items-center justify-center backdrop-blur-md opacity-0 transition-opacity duration-300 p-4">
+            <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl md:text-4xl hover:text-brand transition-colors z-50 bg-dark/50 rounded-full p-2">
+                <i class="ph ph-x"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Enlarged gallery image" class="max-w-full max-h-[85vh] md:max-h-[90vh] object-contain rounded-lg shadow-2xl scale-95 border border-white/10 transition-transform duration-300">
+        </div>
+    </section>
+
+    <!-- 10. Enquiry Form -->
+    <section id="enquiry" class="py-16 md:py-24 bg-white relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 w-full">
+            <div class="bg-white rounded-2xl md:rounded-3xl shadow-soft border border-gray-100 overflow-hidden flex flex-col md:flex-row reveal w-full">
+                
+                <!-- Info Side -->
+                <div class="bg-dark text-white p-8 md:p-12 md:w-2/5 flex flex-col justify-between relative overflow-hidden flex-shrink-0">
+                    <div class="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-brand/30 rounded-full blur-3xl -z-0"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-3xl md:text-4xl font-serif mb-3 md:mb-4 font-bold">Get in Touch</h3>
+                        <p class="text-white/70 mb-8 md:mb-10 text-xs md:text-sm leading-relaxed">Interested in franchise opportunities or have a query? Drop your details and we'll connect with you soon.</p>
+                        
+                        <div class="space-y-4 md:space-y-6">
+                            <div class="flex items-center gap-3 md:gap-4">
+                                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-brand flex-shrink-0 shadow-sm"><i class="ph-fill ph-phone text-lg md:text-xl"></i></div>
+                                <span class="font-medium text-sm md:text-base break-words">+91 7892782154</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4">
+                                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-brand flex-shrink-0 shadow-sm"><i class="ph-fill ph-envelope-simple text-lg md:text-xl"></i></div>
+                                <span class="font-medium text-sm md:text-base break-words">info@niyazio.com</span>
+                            </div>
+                            <div class="flex items-center gap-3 md:gap-4">
+                                <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center text-brand flex-shrink-0 shadow-sm"><i class="ph-fill ph-map-pin text-lg md:text-xl"></i></div>
+                                <span class="font-medium text-sm md:text-base break-words">Lé Chai HQ, India</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative z-10 mt-10 md:mt-12 flex gap-3 md:gap-4">
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand hover:border-brand hover:text-white transition-all"><i class="ph-fill ph-instagram-logo text-lg md:text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand hover:border-brand hover:text-white transition-all"><i class="ph-fill ph-facebook-logo text-lg md:text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="p-6 md:p-12 md:w-3/5 bg-graybg w-full">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4 md:space-y-6 w-full">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                            <div class="w-full">
+                                <label class="block text-xs md:text-sm font-bold text-dark mb-1.5 md:mb-2">Your Name</label>
+                                <input type="text" id="formName" required class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-sm" placeholder="John Doe">
+                            </div>
+                            <div class="w-full">
+                                <label class="block text-xs md:text-sm font-bold text-dark mb-1.5 md:mb-2">Phone Number</label>
+                                <input type="tel" id="formPhone" required class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-sm" placeholder="+91 0000000000">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                            <div class="w-full">
+                                <label class="block text-xs md:text-sm font-bold text-dark mb-1.5 md:mb-2">Email Address</label>
+                                <input type="email" id="formEmail" required class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-sm" placeholder="john@example.com">
+                            </div>
+                            <div class="w-full">
+                                <label class="block text-xs md:text-sm font-bold text-dark mb-1.5 md:mb-2">City</label>
+                                <input type="text" id="formCity" required class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-sm" placeholder="Bangalore">
+                            </div>
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-xs md:text-sm font-bold text-dark mb-1.5 md:mb-2">Message</label>
+                            <textarea id="formMessage" rows="4" required class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 md:px-4 md:py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all shadow-sm resize-none" placeholder="I am interested in..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 md:py-4 bg-brand text-white rounded-xl font-bold text-sm md:text-lg hover:bg-dark hover:text-white transition-colors duration-300 flex justify-center items-center gap-2 shadow-brand">
+                            <span class="truncate">Send Enquiry to WhatsApp</span> <i class="ph-bold ph-whatsapp-logo text-lg md:text-xl flex-shrink-0"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. App Download Section -->
+    <section class="py-16 md:py-24 bg-[#FFFaf5] relative overflow-hidden border-t border-brand/5">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-32 h-32 md:w-48 md:h-48 bg-[#A10D0D]/5 rounded-br-full -z-0"></div>
+        <div class="absolute bottom-0 right-0 w-32 h-32 md:w-48 md:h-48 bg-[#A10D0D]/5 rounded-tl-full -z-0"></div>
+        
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 text-center reveal">
+            <!-- Floating Mobile/Coffee Icon -->
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center shadow-md border border-[#A10D0D]/10 mx-auto mb-6 text-[#A10D0D]">
+                <i class="ph-fill ph-device-mobile text-3xl md:text-4xl"></i>
+            </div>
+            
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif text-dark mb-4 font-bold">Get the Lé Chai App</h2>
+            <p class="text-base md:text-lg text-gray-600 mb-8 md:mb-10 max-w-xl mx-auto px-2">
+                Enjoy the taste of Lé Chai anytime, anywhere.
+            </p>
+            
+            <!-- Download Button -->
+            <a href="https://niyazio.com/apps/lechai.apk" download class="inline-flex items-center justify-center gap-3 px-8 py-4 md:px-10 md:py-4 bg-[#A10D0D] text-white font-bold rounded-full hover:bg-dark hover:text-white transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:-translate-y-1 text-sm md:text-base group w-full sm:w-auto">
+                <i class="ph-fill ph-android-logo text-xl md:text-2xl group-hover:animate-bounce"></i>
+                Download Android App
+            </a>
+            
+            <!-- Subtext -->
+            <p class="mt-6 text-xs md:text-sm text-gray-500 max-w-sm mx-auto leading-relaxed px-4">
+                Install the Lé Chai mobile app for quick access to menu, offers, and updates.
+            </p>
+        </div>
+    </section>
+
+    <!-- 12. Footer -->
+    <footer class="bg-dark text-white pt-16 md:pt-20 pb-8 md:pb-10 border-t-4 border-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-16 w-full">
+            <!-- Brand -->
+            <div class="col-span-1 sm:col-span-2 lg:col-span-1">
+                <!-- LOGO SECTION -->
+                <a href="#" class="inline-block mb-5 w-fit">
+                    <img src="https://niyazio.com/wp-content/uploads/2026/03/Le-Chai.jpg" alt="Lé Chai Logo" class="h-14 md:h-16 object-contain rounded-md shadow-sm border border-white/10" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%239A171B\'/%3E%3Ctext x=\'50\' y=\'55\' font-family=\'serif\' font-size=\'40\' fill=\'white\' text-anchor=\'middle\'%3ELC%3C/text%3E%3C/svg%3E'">
+                </a>
+                <p class="text-white/70 text-xs md:text-sm leading-relaxed mb-4 md:mb-6 font-medium">
+                    Premium café vibes at affordable prices. Enjoy our signature teas, loaded burgers, and authentic Malabar snacks.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div>
+                <h4 class="text-brand font-serif text-lg md:text-xl mb-4 md:mb-6 font-bold">Quick Links</h4>
+                <ul class="space-y-2.5 md:space-y-3 text-white/80 text-xs md:text-sm font-medium">
+                    <li><a href="#about" class="hover:text-brand transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand"></i> About Us</a></li>
+                    <li><a href="#menu" class="hover:text-brand transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand"></i> Our Menu</a></li>
+                    <li><a href="#branches" class="hover:text-brand transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand"></i> Locations</a></li>
+                    <li><a href="#franchise" class="hover:text-brand transition-colors flex items-center gap-2"><i class="ph ph-caret-right text-brand"></i> Franchise</a></li>
+                </ul>
+            </div>
+
+            <!-- Founders -->
+            <div>
+                <h4 class="text-brand font-serif text-lg md:text-xl mb-4 md:mb-6 font-bold">Founders</h4>
+                <ul class="space-y-2.5 md:space-y-3 text-white/80 text-xs md:text-sm font-medium">
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-user-circle text-brand text-base md:text-lg"></i> Niyaz Muliyadka</li>
+                    <li class="flex items-center gap-2"><i class="ph-fill ph-user-circle text-brand text-base md:text-lg"></i> Muzammil K</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+                <h4 class="text-brand font-serif text-lg md:text-xl mb-4 md:mb-6 font-bold">Contact</h4>
+                <ul class="space-y-3 md:space-y-4 text-white/80 text-xs md:text-sm font-medium">
+                    <li class="flex items-start gap-2 md:gap-3">
+                        <i class="ph-fill ph-envelope-simple text-brand text-lg md:text-xl flex-shrink-0"></i>
+                        <a href="mailto:info@niyazio.com" class="hover:text-brand transition-colors mt-0.5 break-all">info@niyazio.com</a>
+                    </li>
+                    <li class="flex items-start gap-2 md:gap-3">
+                        <i class="ph-fill ph-whatsapp-logo text-brand text-lg md:text-xl flex-shrink-0"></i>
+                        <a href="https://wa.me/+917892782154" class="hover:text-brand transition-colors mt-0.5 whitespace-nowrap">+91 7892782154</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center text-xs md:text-sm text-white/50 font-medium w-full text-center md:text-left gap-4 md:gap-0">
+            <p>&copy; 2026 Lé Chai – All Rights Reserved.</p>
+            <div class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6">
+                <a href="#" class="hover:text-brand transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-brand transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order Button -->
+    <button onclick="openOrderModal()" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-brand text-white p-4 md:p-5 rounded-full shadow-[0_10px_40px_rgba(154,23,27,0.5)] hover:scale-105 hover:bg-brandLight transition-all duration-300 z-[90] flex items-center gap-3 group border-2 border-white/20">
+        <i class="ph-fill ph-shopping-bag text-2xl md:text-3xl animate-bounce"></i>
+        <span class="font-bold text-sm md:text-lg hidden md:block group-hover:pr-2 transition-all">Order Now</span>
+    </button>
+
+    <!-- Order Modal Overlay -->
+    <div id="orderModal" class="order-modal fixed inset-0 z-[100] bg-dark/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6">
+        
+        <!-- Toast Notification Container -->
+        <div id="toastNotification" class="absolute top-8 left-1/2 transform -translate-x-1/2 -translate-y-4 bg-brand text-white px-6 py-3 rounded-full shadow-[0_10px_40px_rgba(154,23,27,0.5)] z-[200] transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 whitespace-nowrap max-w-[90vw] border border-white/20">
+            <i class="ph-fill ph-info text-xl shrink-0"></i>
+            <span id="toastMessage" class="font-bold text-sm truncate">Message</span>
+        </div>
+
+        <!-- Modal Container -->
+        <div class="bg-graybg w-full max-w-5xl h-[95vh] md:h-[90vh] rounded-2xl md:rounded-3xl shadow-2xl flex flex-col overflow-hidden relative border border-white/10">
+            
+            <!-- Modal Header -->
+            <div class="bg-brand text-white px-4 md:px-6 py-4 flex justify-between items-center shadow-md z-10 shrink-0">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-serif font-bold">Lé Chai Order</h2>
+                    <p id="modalStepIndicator" class="text-xs md:text-sm text-white/80 font-medium">Step 1 of 2: Details</p>
+                </div>
+                <button onclick="closeOrderModal()" class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/20 hover:bg-white hover:text-brand flex items-center justify-center transition-colors">
+                    <i class="ph ph-x text-lg md:text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-hidden relative bg-white">
+                
+                <!-- STEP 1: Details -->
+                <div id="step1" class="step-content active h-full overflow-y-auto p-4 md:p-8">
+                    <h3 class="text-lg md:text-xl font-bold text-dark mb-6 border-b border-gray-100 pb-2">Order Details</h3>
+                    
+                    <div class="space-y-5 max-w-2xl mx-auto">
+                        <!-- Customer Name -->
+                        <div>
+                            <label class="block text-sm font-bold text-dark mb-2">Your Name <span class="text-brand">*</span></label>
+                            <input type="text" id="orderName" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all" placeholder="Enter your full name">
+                        </div>
+
+                        <!-- Country -->
+                        <div>
+                            <label class="block text-sm font-bold text-dark mb-2">Select Country <span class="text-brand">*</span></label>
+                            <select id="orderCountry" onchange="handleCountryChange()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all">
+                                <option value="" disabled selected>Choose a country</option>
+                                <option value="India">India</option>
+                                <option value="UAE">UAE</option>
+                                <option value="Saudi Arabia">Saudi Arabia</option>
+                                <option value="Bahrain">Bahrain</option>
+                                <option value="Qatar">Qatar</option>
+                            </select>
+                        </div>
+
+                        <!-- Branch (Conditional) -->
+                        <div id="branchContainer" style="display: none;">
+                            <label class="block text-sm font-bold text-dark mb-2">Select Branch <span class="text-brand">*</span></label>
+                            <select id="orderBranch" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all">
+                                <option value="" disabled selected>Choose a branch</option>
+                                <!-- Branches populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Order Type -->
+                        <div>
+                            <label class="block text-sm font-bold text-dark mb-2">Order Type <span class="text-brand">*</span></label>
+                            <select id="orderType" onchange="handleTypeChange()" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all">
+                                <option value="" disabled selected>Choose order type</option>
+                                <option value="Dine In">Dine In</option>
+                                <option value="Take Away">Take Away</option>
+                                <option value="Delivery">Delivery</option>
+                            </select>
+                        </div>
+
+                        <!-- Delivery Address (Conditional) -->
+                        <div id="addressContainer" style="display: none;">
+                            <label class="block text-sm font-bold text-dark mb-2">Delivery Address <span class="text-brand">*</span></label>
+                            <textarea id="orderAddress" rows="3" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all resize-none" placeholder="Enter your full delivery address..."></textarea>
+                        </div>
+
+                        <!-- Table Number (Conditional) -->
+                        <div id="tableContainer" style="display: none;">
+                            <label class="block text-sm font-bold text-dark mb-2">Table Number <span class="text-brand">*</span></label>
+                            <input type="text" id="orderTable" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all" placeholder="Enter Table Number (e.g. 5, T2)">
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div>
+                            <label class="block text-sm font-bold text-dark mb-2">Payment Method <span class="text-brand">*</span></label>
+                            <select id="orderPayment" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all">
+                                <option value="Cash">Cash on Delivery / Dine</option>
+                                <option value="UPI">UPI (GPay/PhonePe)</option>
+                                <option value="Card">Card Payment</option>
+                            </select>
+                        </div>
+
+                        <button onclick="goToStep(2)" class="w-full py-4 mt-4 bg-dark text-white rounded-xl font-bold hover:bg-brand transition-colors flex justify-center items-center gap-2">
+                            Proceed to Menu <i class="ph ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Menu Selection -->
+                <div id="step2" class="step-content h-full flex flex-col md:flex-row overflow-hidden">
+                    <!-- Categories Sidebar (Horizontal on Mobile, Vertical on Desktop) -->
+                    <div class="w-full md:w-1/3 lg:w-1/4 bg-gray-50 border-r border-gray-200 flex-shrink-0 flex flex-col h-auto md:h-full">
+                        <div class="p-4 bg-gray-100 border-b border-gray-200 hidden md:block">
+                            <h3 class="font-bold text-dark">Menu Categories</h3>
+                        </div>
+                        <div id="categoryNav" class="menu-category-nav flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto p-2 gap-2 snap-x scroll-smooth">
+                            <!-- Categories populated via JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Items Area -->
+                    <div class="flex-1 flex flex-col h-full overflow-hidden bg-white relative">
+                        <div class="p-4 border-b border-gray-100 bg-white flex justify-between items-center shrink-0">
+                            <h3 id="currentCategoryTitle" class="font-bold text-brand text-lg md:text-xl">Select Category</h3>
+                            <button onclick="goToStep(1)" class="text-sm text-gray-500 hover:text-dark font-medium"><i class="ph ph-arrow-left"></i> Back</button>
+                        </div>
+                        
+                        <div id="menuItemsContainer" class="menu-items-scroll flex-1 overflow-y-auto p-4 space-y-3 pb-24 md:pb-24 overscroll-contain">
+                            <!-- Items populated via JS -->
+                            <div class="text-center text-gray-400 mt-10">Select a category to view items.</div>
+                        </div>
+
+                        <!-- Floating Cart Summary Bar (Inside Step 2) -->
+                        <div class="absolute bottom-0 left-0 w-full bg-white border-t border-gray-200 p-3 md:p-4 shadow-[0_-10px_20px_rgba(0,0,0,0.05)] flex justify-between items-center z-50">
+                            <div>
+                                <p class="text-xs md:text-sm text-gray-500 font-medium">Cart Total</p>
+                                <p class="text-lg md:text-xl font-bold text-brand"><span id="cartTotalUI">₹0</span></p>
+                            </div>
+                            <button onclick="confirmOrder()" class="px-6 py-3 bg-[#25D366] text-white rounded-lg font-bold text-sm md:text-base hover:bg-[#128C7E] transition-colors flex items-center gap-2 shadow-md">
+                                Order via WhatsApp <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // 1. Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -20px 0px" // Adjusted for mobile viewports
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => revealOnScroll.observe(reveal));
+
+            // 2. Navbar Background on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) {
+                    navbar.classList.add('glass-dark', 'shadow-lg');
+                    navbar.classList.remove('py-3', 'md:py-4');
+                    navbar.classList.add('py-2', 'md:py-2');
+                } else {
+                    navbar.classList.remove('glass-dark', 'shadow-lg');
+                    navbar.classList.add('py-3', 'md:py-4');
+                    navbar.classList.remove('py-2', 'md:py-2');
+                }
+            });
+
+            // 3. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+                
+                if (mobileMenu.classList.contains('flex')) {
+                    menuIcon.classList.remove('ph-list');
+                    menuIcon.classList.add('ph-x');
+                } else {
+                    menuIcon.classList.remove('ph-x');
+                    menuIcon.classList.add('ph-list');
+                }
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    menuIcon.classList.remove('ph-x');
+                    menuIcon.classList.add('ph-list');
+                });
+            });
+
+            // 4. Menu Tabs Logic
+            const tabBtns = document.querySelectorAll('.menu-tab-btn');
+            const tabContents = document.querySelectorAll('.menu-tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Remove active from all buttons
+                    tabBtns.forEach(b => {
+                        b.classList.remove('bg-brand', 'text-white', 'border-brand');
+                        b.classList.add('bg-white', 'text-dark', 'border-transparent');
+                    });
+                    
+                    // Add active to clicked button
+                    btn.classList.add('bg-brand', 'text-white', 'border-brand');
+                    btn.classList.remove('bg-white', 'text-dark', 'border-transparent');
+
+                    // Center clicked button gracefully on mobile scroll
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+                    // Hide all content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    // Show target content
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+
+        // 5. Accordion Logic
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.ph-caret-down');
+            
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                if (el !== content) {
+                    el.style.maxHeight = null;
+                    el.previousElementSibling.querySelector('.ph-caret-down').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 6. Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            lightboxImg.src = imgSrc;
+            lightbox.classList.remove('hidden');
+            void lightbox.offsetWidth; // Trigger reflow
+            lightbox.classList.remove('opacity-0');
+            lightboxImg.classList.remove('scale-95');
+            lightboxImg.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // 7. Form Handling & WhatsApp Redirection
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            const email = document.getElementById('formEmail').value;
+            const city = document.getElementById('formCity').value;
+            const message = document.getElementById('formMessage').value;
+
+            // Construct Message
+            const textContent = `Hello I am interested in Le Chai.%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*City:* ${city}%0A*Message:* ${message}`;
+            
+            // WhatsApp URL
+            const whatsappUrl = `https://wa.me/917892782154?text=${textContent}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappUrl, '_blank');
+
+            // Fallback: Also trigger email client via mailto
+            const mailtoUrl = `mailto:info@niyazio.com?subject=New Enquiry from ${name}&body=Name: ${name}%0APhone: ${phone}%0AEmail: ${email}%0ACity: ${city}%0A%0AMessage:%0A${message}`;
+            
+            setTimeout(() => {
+                window.location.href = mailtoUrl;
+                document.getElementById('contactForm').reset();
+            }, 500);
+        }
+
+        // 8. Ordering System Logic
+        const rawMenuData = [
+            { cat: "COLD COFFEE", items: [["Frappe", 140], ["Hazelnut Frappe", 140], ["Brownie Shots", 160], ["Irish Frappe", 160], ["Caramel Frappe", 160], ["Tiramisu", 160], ["Oreo Crunchy Frappe", 170], ["Hazelnut Chocolate Frappe", 170]] },
+            { cat: "MILKSHAKES", items: [["Chikku", 90], ["Apple", 90], ["Papaya", 90], ["Shamam", 90], ["Anar", 80], ["Dates", 100], ["Mango Milkshake", 100], ["Avocado (Seasonal)", 100], ["Anjeer", 110], ["Cashew Nut Shake", 110], ["Dry Fruits Shake", 120]] },
+            { cat: "FREAK SHAKES", items: [["Peanut Butter", 110], ["Oreo Bonanza", 120], ["White Fantasy", 150], ["Kitkat Chillers", 150], ["Choco Snicky", 150], ["Kept in Vanilla", 150], ["Ferraro Blaster", 160], ["Heavens Spider", 160], ["Dairy Fairy", 160], ["Killer Shake", 210], ["Browny Blaster Shake", 210]] },
+            { cat: "FRUIT BOWL", items: [["Fruit Bowl", 100]] },
+            { cat: "SIGNATURE SHAKES", items: [["Tender Coconut", 100], ["Guava", 100], ["Seedha Geedha", 110], ["Cocktail", 110]] },
+            { cat: "SHARJAH SHAKES", items: [["Plain Sharjah", 50], ["Strawberry Sharjah", 70], ["Chocolate Sharjah", 70], ["Fruit Sharjah", 80], ["Dry Fruit Sharjah", 90], ["Special Sharjah", 110]] },
+            { cat: "SIGNATURE COOLERS", items: [["Guava Salt", 140], ["Watermelon Spicy", 140], ["Tangy Litchi Cooler", 140], ["Green Apple Cucumber", 140], ["Passion Fruit Spicy Cooler", 140]] },
+            { cat: "FRESH JUICES", items: [["Fresh Lime Juice", 50], ["Fresh Lime Soda", 50], ["Mint Lime Juice", 60], ["Mint Lime Soda", 60], ["Pineapple", 70], ["Mosambi", 70], ["Orange", 70], ["Watermelon", 70], ["Grapes", 70], ["Sunshine (Pineapple + Mint)", 80], ["Shamam", 80], ["Papaya", 80], ["Anar", 110]] },
+            { cat: "AVIL MILKS", items: [["Avil Milk", 60], ["Special Avil Milk", 80]] },
+            { cat: "FRIED CHICKEN MENU", items: [["Fried Chicken 1 Piece", 90], ["Snack Meal", 190], ["Bachelor Meal", 100], ["Dinner Meal", 360], ["Deluxe Meal", 540], ["Value Meal", 720], ["Family Meal", 1080], ["Party Meal", 2160]] },
+            { cat: "CHAATS MENU", items: [["Pani Puri", 70], ["Dahi Puri", 80], ["Dahi Papdi", 80], ["Sev Puri", 80], ["Aloo Puri", 80], ["Bhel Puri", 80], ["Dahi Bhel Puri", 80], ["Masala Puri", 80], ["Pav Bhaji", 90], ["Cheese Pav Bhaji", 110], ["Special Papdi", 110], ["Chicken Keema Pav", 130], ["Chicken Golgappa", 130]] },
+            { cat: "SOUPS", items: [["Cream of Garlic Soup (Veg)", 160], ["Cream of Garlic Soup (Non Veg)", 160], ["Manchow Soup (Veg)", 130], ["Manchow Soup (Non Veg)", 160], ["Hot & Sour Soup (Veg)", 140], ["Hot & Sour Soup (Non Veg)", 160], ["Sweet Corn Soup (Veg)", 140], ["Sweet Corn Soup (Non Veg)", 160], ["Cream of Mushroom Soup (Veg)", 150], ["Cream of Mushroom Soup (Non Veg)", 170]] },
+            { cat: "STARTERS (NON VEG)", items: [["Chicken Nuggets", 110], ["Popcorn Chicken", 110], ["Overloaded Chicken French Fries", 220], ["Dynamite Chicken", 250], ["Chicken Strips", 250], ["Zinger Chicken Strips", 250], ["Signature Fries", 240]] },
+            { cat: "STARTERS (VEG)", items: [["Bread Butter Jam", 70], ["French Fries", 100], ["Masala Fries", 120], ["Overloaded Cheesy French Fries", 200]] },
+            { cat: "LASAGNA", items: [["Chicken Lasagna", 320]] },
+            { cat: "PASTA (NON VEG)", items: [["Alfredo Chicken Pasta", 260], ["Pink Sauce Chicken Pasta", 270], ["Arrabiata Chicken Pasta", 300]] },
+            { cat: "PASTA (VEG)", items: [["Alfredo Veg Pasta", 250], ["Pink Sauce Veg Pasta", 260]] },
+            { cat: "SANDWICHES (NON VEG)", items: [["Chicken Sandwich", 140], ["Egg Chicken Sandwich", 150], ["Nuggets Sandwich", 160], ["Zinger Sandwich", 170], ["Chicken Cheese Sandwich", 170], ["Hawaiian Chicken Sandwich", 170], ["BBQ Chicken Sandwich", 170], ["Grilled Chicken Sandwich", 170], ["Peri Peri Grilled Chicken Sandwich", 170], ["Turkish Sandwich", 190]] },
+            { cat: "SANDWICHES (VEG)", items: [["Veg Sandwich", 120], ["Veg Cheese Sandwich", 140], ["Cheese Corn Sandwich", 140], ["Mushroom Sandwich", 140]] },
+            { cat: "CLUB SANDWICH", items: [["Veg Club", 200], ["Chicken Club", 220], ["Paneer Club", 230], ["Premium Club", 260], ["BBQ Club", 260], ["Zinger Club", 290], ["Chicken Steak Club", 320], ["Chef Special Jumbo", 370]] },
+            { cat: "BURGERS (NON VEG)", items: [["Kid Burger", 100], ["Classic Chicken Burger", 120], ["Zinger Burger", 160], ["Chicken Steak Burger", 180], ["BBQ Chicken Burger", 180], ["Peri Peri Chicken Burger", 180], ["Chicken Cheese Burst Burger", 190], ["Chicken Double Burger", 200], ["Signature Burger", 230], ["Ham Burger", 240], ["Cheese Steak Burger", 340], ["Monster Burger", 380]] },
+            { cat: "BURGERS (VEG)", items: [["Veg Classic Burger", 110], ["Mushroom Burger", 130], ["Cheese Corn Burger", 140]] },
+            { cat: "SALADS", items: [["Green Salad", 90], ["Mexican Chicken Salad", 240]] },
+            { cat: "MOMOS", items: [["Veg Fried Momos", 120], ["Chicken Steamed Momos", 130], ["Fried Chicken Momos", 130], ["Schezwan Momos", 150], ["Creamy Chicken Momos", 180]] },
+            { cat: "WRAPS", items: [["Super Veggie Wrap", 110], ["Kathi Roll", 110], ["Chicken Wrap", 120], ["Egg Chicken Wrap", 130], ["Hawaiian Chicken Wrap", 130], ["Peri Peri Chicken Wrap", 130], ["Zinger Wrap", 150], ["BBQ Wrap", 150], ["Chicken Steak Wrap", 150], ["Big Fat Roll Wrap", 160]] },
+            { cat: "PIZZA (NON VEG)", items: [["BBQ Chicken Pizza (Small)", 260], ["BBQ Chicken Pizza (Medium)", 320], ["Supreme Chicken Pizza (Small)", 330], ["Supreme Chicken Pizza (Medium)", 380], ["Peri Peri Chicken Pizza (Small)", 290], ["Peri Peri Chicken Pizza (Medium)", 330], ["Chicken Hawaiian Delight Pizza (Small)", 320], ["Chicken Hawaiian Delight Pizza (Medium)", 370], ["Mexican Chicken Pizza (Small)", 370], ["Mexican Chicken Pizza (Medium)", 420]] },
+            { cat: "PIZZA (VEG)", items: [["Paneer Hawaiian Delight Pizza (Small)", 290], ["Paneer Hawaiian Delight Pizza (Medium)", 340], ["Margherita Pizza (Small)", 300], ["Margherita Pizza (Medium)", 350], ["Green Italian Pizza (Small)", 320], ["Green Italian Pizza (Medium)", 370], ["Sweet Corn Mania Pizza (Small)", 320], ["Sweet Corn Mania Pizza (Medium)", 370]] },
+            { cat: "CHINESE STARTERS", items: [["Gobi Manchurian", 160], ["Hot Wings", 220], ["Chilli Chicken", 240], ["Dragon Chicken", 240], ["BBQ Wings", 250], ["Peri Peri Wings", 250], ["Chicken Lollipop", 250], ["Chicken Quesadilla", 270]] },
+            { cat: "NOODLES", items: [["Veg Noodles", 150], ["Egg Noodles", 160], ["Veg Schezwan Noodles", 190], ["Chicken Noodles", 200], ["Chicken Schezwan Noodles", 240]] },
+            { cat: "CHINESE RICE", items: [["Veg Fried Rice", 120], ["Veg Schezwan Fried Rice", 140], ["Egg Fried Rice", 140], ["Chicken Fried Rice", 170], ["Schezwan Chicken Rice", 190]] },
+            { cat: "SIZZLERS", items: [["Smokey Burger Sizzler", 220], ["Classic Chicken Sizzler", 340], ["Caribbean Chicken Sizzler", 360], ["Chicken Satellite Sizzler", 420]] }
+        ];
+
+        let cart = {}; 
+        let currentCategoryIndex = 0;
+        let currentCountry = 'India';
+
+        const countryData = {
+            "India": { branches: ["Bangalore", "Kochi", "Trivandrum", "Trissur", "Chennai", "Mangalore"], symbol: "₹", rate: 1 },
+            "UAE": { branches: ["Dubai Karama", "Deira", "Abu Dhabi", "Sharjah"], symbol: "AED", rate: 0.044 },
+            "Saudi Arabia": { branches: ["Jeddah", "Makkah", "Madinah", "Dammam", "Riyadh"], symbol: "SAR", rate: 0.044 },
+            "Qatar": { branches: ["Doha"], symbol: "QAR", rate: 0.043 },
+            "Bahrain": { branches: ["Manama"], symbol: "BHD", rate: 0.0045 }
+        };
+
+        function formatPrice(inrPrice) {
+            const data = countryData[currentCountry] || countryData["India"];
+            let localPrice = inrPrice * data.rate;
+            
+            if (currentCountry === 'India') {
+                return localPrice; // Integer for INR
+            } else if (currentCountry === 'Bahrain') {
+                return localPrice.toFixed(3); // 3 decimals for BHD
+            } else {
+                return Math.ceil(localPrice).toFixed(2); // Rounded decimals for AED, SAR, QAR
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (Object.keys(cart).length === 0) {
+                goToStep(1);
+            }
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function handleCountryChange() {
+            const country = document.getElementById('orderCountry').value;
+            const branchContainer = document.getElementById('branchContainer');
+            const branchSelect = document.getElementById('orderBranch');
+            
+            // Handle currency/cart reset if country changes
+            if (currentCountry !== country) {
+                if (Object.keys(cart).length > 0) {
+                    showToast('Country changed. Cart has been reset for new pricing.');
+                    cart = {};
+                }
+                currentCountry = country || 'India';
+                updateCartTotal();
+                
+                // If user is viewing the menu, re-render to update prices instantly
+                if (document.getElementById('step2').classList.contains('active')) {
+                    selectCategory(currentCategoryIndex);
+                }
+            }
+
+            // Reset branch options
+            branchSelect.innerHTML = '<option value="" disabled selected>Choose a branch</option>';
+
+            if (country && countryData[country]) {
+                branchContainer.style.display = 'block';
+                countryData[country].branches.forEach(branch => {
+                    const opt = document.createElement('option');
+                    opt.value = branch;
+                    opt.textContent = branch;
+                    branchSelect.appendChild(opt);
+                });
+            } else {
+                branchContainer.style.display = 'none';
+            }
+        }
+
+        function handleTypeChange() {
+            const type = document.getElementById('orderType').value;
+            const addressContainer = document.getElementById('addressContainer');
+            const tableContainer = document.getElementById('tableContainer');
+            
+            if (type === 'Delivery') {
+                addressContainer.style.display = 'block';
+                tableContainer.style.display = 'none';
+                document.getElementById('orderTable').value = '';
+            } else if (type === 'Dine In') {
+                tableContainer.style.display = 'block';
+                addressContainer.style.display = 'none';
+                document.getElementById('orderAddress').value = '';
+            } else {
+                addressContainer.style.display = 'none';
+                tableContainer.style.display = 'none';
+                document.getElementById('orderAddress').value = '';
+                document.getElementById('orderTable').value = '';
+            }
+        }
+
+        function validateStep1() {
+            const name = document.getElementById('orderName').value;
+            const country = document.getElementById('orderCountry').value;
+            const type = document.getElementById('orderType').value;
+            const branch = document.getElementById('orderBranch').value;
+            const addr = document.getElementById('orderAddress').value;
+            const table = document.getElementById('orderTable').value;
+
+            if (!name.trim()) { showToast('Please enter your Name'); return false; }
+            if (!country) { showToast('Please select a Country'); return false; }
+            if (!branch) { showToast('Please select a Branch'); return false; }
+            if (!type) { showToast('Please select an Order Type'); return false; }
+            if (type === 'Delivery' && !addr.trim()) { showToast('Please enter your Delivery Address'); return false; }
+            if (type === 'Dine In' && !table.trim()) { showToast('Please enter your Table Number'); return false; }
+            
+            return true;
+        }
+
+        function goToStep(step) {
+            if (step === 2 && !validateStep1()) return;
+
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+            
+            const titles = ["Step 1 of 2: Details", "Step 2 of 2: Menu Selection"];
+            document.getElementById('modalStepIndicator').innerText = titles[step - 1];
+
+            if (step === 2) {
+                renderCategories();
+                selectCategory(currentCategoryIndex);
+            }
+        }
+
+        function renderCategories() {
+            const nav = document.getElementById('categoryNav');
+            nav.innerHTML = '';
+            rawMenuData.forEach((catObj, index) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 text-left rounded-lg text-sm font-bold whitespace-nowrap transition-colors snap-center flex-shrink-0 md:flex-shrink ${index === currentCategoryIndex ? 'bg-brand text-white shadow-md' : 'bg-white text-dark border border-gray-200 hover:bg-gray-100'}`;
+                btn.innerText = catObj.cat;
+                btn.onclick = () => selectCategory(index);
+                nav.appendChild(btn);
+            });
+        }
+
+        function selectCategory(index) {
+            currentCategoryIndex = index;
+            renderCategories(); // update active state
+            
+            const categoryData = rawMenuData[index];
+            document.getElementById('currentCategoryTitle').innerText = categoryData.cat;
+            
+            const itemsContainer = document.getElementById('menuItemsContainer');
+            itemsContainer.innerHTML = '';
+            
+            const currencySymbol = (countryData[currentCountry] || countryData["India"]).symbol;
+
+            categoryData.items.forEach(item => {
+                const name = item[0];
+                const basePrice = item[1];
+                const localPriceStr = formatPrice(basePrice);
+                const qty = cart[name] ? cart[name].qty : 0;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center p-3 bg-white border border-gray-100 rounded-xl shadow-sm hover:border-brand/30 transition-colors';
+                
+                let controlsHtml = '';
+                if (qty === 0) {
+                    controlsHtml = `<button onclick="updateCart('${name.replace(/'/g, "\\'")}', ${basePrice}, 1)" class="w-8 h-8 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold hover:bg-brand hover:text-white transition-colors"><i class="ph ph-plus"></i></button>`;
+                } else {
+                    controlsHtml = `
+                        <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg p-1">
+                            <button onclick="updateCart('${name.replace(/'/g, "\\'")}', ${basePrice}, -1)" class="w-7 h-7 rounded bg-white text-dark flex items-center justify-center font-bold hover:bg-gray-200 transition-colors"><i class="ph ph-minus"></i></button>
+                            <span class="w-6 text-center font-bold text-sm text-dark">${qty}</span>
+                            <button onclick="updateCart('${name.replace(/'/g, "\\'")}', ${basePrice}, 1)" class="w-7 h-7 rounded bg-brand text-white flex items-center justify-center font-bold hover:bg-brandLight transition-colors"><i class="ph ph-plus"></i></button>
+                        </div>
+                    `;
+                }
+
+                itemDiv.innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-dark text-sm md:text-base">${name}</h4>
+                        <p class="text-brand font-bold text-xs md:text-sm">${currencySymbol} ${localPriceStr}</p>
+                    </div>
+                    <div class="shrink-0 ml-2">
+                        ${controlsHtml}
+                    </div>
+                `;
+                itemsContainer.appendChild(itemDiv);
+            });
+        }
+
+        function updateCart(name, price, change) {
+            if (!cart[name]) {
+                cart[name] = { price: price, qty: 0 };
+            }
+            cart[name].qty += change;
+            
+            if (cart[name].qty <= 0) {
+                delete cart[name];
+            }
+            
+            selectCategory(currentCategoryIndex); // re-render item list to update buttons
+            updateCartTotal();
+        }
+
+        function updateCartTotal() {
+            let totalInr = 0;
+            for (let key in cart) {
+                totalInr += cart[key].price * cart[key].qty;
+            }
+            const currencySymbol = (countryData[currentCountry] || countryData["India"]).symbol;
+            document.getElementById('cartTotalUI').innerText = `${currencySymbol} ${formatPrice(totalInr)}`;
+        }
+
+        function confirmOrder() {
+            if (Object.keys(cart).length === 0) {
+                showToast('Cart is empty! Please add items.');
+                return;
+            }
+            
+            const name = document.getElementById('orderName').value;
+            const country = document.getElementById('orderCountry').value;
+            const branch = document.getElementById('orderBranch').value;
+            const type = document.getElementById('orderType').value;
+            const address = document.getElementById('orderAddress').value;
+            const table = document.getElementById('orderTable').value;
+            const paymentMethod = document.getElementById('orderPayment').value;
+
+            const cData = countryData[country] || countryData["India"];
+            const currencySymbol = cData.symbol;
+
+            // Generate Unique Order Number
+            const orderNum = 'LC-' + Math.floor(100000 + Math.random() * 900000);
+
+            let totalInr = 0;
+            let itemsText = '';
+            for (let itemName in cart) {
+                const item = cart[itemName];
+                const localItemTotal = formatPrice(item.price * item.qty);
+                itemsText += `${item.qty}x ${itemName} - ${currencySymbol} ${localItemTotal}\n`;
+                totalInr += item.price * item.qty;
+            }
+            const localTotalFinal = formatPrice(totalInr);
+
+            let message = `*New Order from Lé Chai*\n`;
+            message += `*Order No:* ${orderNum}\n`;
+            message += `--------------------------\n`;
+            message += `*Name:* ${name}\n`;
+            message += `*Country:* ${country}\n`;
+            message += `*Branch:* ${branch}\n`;
+            message += `*Order Type:* ${type}\n`;
+            if (type === 'Delivery') message += `*Delivery Address:* ${address}\n`;
+            if (type === 'Dine In') message += `*Table Number:* ${table}\n`;
+            message += `--------------------------\n`;
+            message += `*Order Summary:*\n${itemsText}`;
+            message += `--------------------------\n`;
+            message += `*Total Amount:* ${currencySymbol} ${localTotalFinal}\n`;
+            message += `*Payment Mode:* ${paymentMethod}\n`;
+
+            // Properly encode the message for the WhatsApp URL to handle spaces and special characters
+            const whatsappUrl = `https://wa.me/917892782154?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            // Reset UI and Cart
+            closeOrderModal();
+            cart = {};
+            updateCartTotal();
+            
+            // Reset form fields for the next order
+            document.getElementById('orderName').value = '';
+            document.getElementById('orderCountry').value = '';
+            document.getElementById('orderBranch').value = '';
+            document.getElementById('orderType').value = '';
+            document.getElementById('orderAddress').value = '';
+            document.getElementById('orderTable').value = '';
+            document.getElementById('orderPayment').value = 'Cash';
+            currentCountry = 'India';
+            handleCountryChange();
+            handleTypeChange();
+            
+            // Return to step 1 silently for next order
+            goToStep(1);
+        }
+    </script>
+</body>
+</html>
