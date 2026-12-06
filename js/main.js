@@ -34,71 +34,85 @@
   window.closeFsMenu = () => { document.body.classList.remove('menu-open', 'lock'); };
   $$('#fsMenu a').forEach(a => a.addEventListener('click', closeFsMenu));
 
-  /* ---------- Scroll story ---------- */
+  /* ---------- Scroll story: glass to glass ---------- */
   const story = $('#story');
-  const els = { chai: $('#pChai'), trio: $('#pTrio'), iced: $('#pIced'), steam: $('#steam'), hint: $('#hint'), word: $('#bigWord'), copy: $('#introCopy'), cta: $('#storyCta') };
-
-  // keyframes: [p, x(vw), y(vh), scale, rot, opacity]
-  const KF = {
-    desk: {
-      chai: [[0, 0, 60, .9, -6, 1], [.25, 0, 4, 1, 0, 1], [.42, 0, 4, 1, 0, 1], [.64, -24, 18, .72, -4, 1], [1, -24, 18, .72, -4, 1]],
-      trio: [[0, 0, 75, .6, 0, 0], [.42, 0, 75, .6, 0, 0], [.64, 0, 15, .95, 0, 1], [1, 0, 15, .95, 0, 1]],
-      iced: [[0, 40, 30, .6, 14, 0], [.44, 40, 30, .6, 14, 0], [.66, 24, 17, .74, 4, 1], [1, 24, 17, .74, 4, 1]]
-    },
-    mob: {
-      chai: [[0, 0, 56, .7, -6, 1], [.25, 0, 1, .74, 0, 1], [.42, 0, 1, .74, 0, 1], [.64, -25, 20, .42, -6, 1], [1, -25, 20, .42, -6, 1]],
-      trio: [[0, 0, 75, .45, 0, 0], [.42, 0, 75, .45, 0, 0], [.64, 0, 27, .58, 0, 1], [1, 0, 27, .58, 0, 1]],
-      iced: [[0, 45, 30, .45, 14, 0], [.44, 45, 30, .45, 14, 0], [.66, 26, 21, .43, 6, 1], [1, 26, 21, .43, 6, 1]]
-    }
-  };
-  function interp(frames, p) {
-    if (p <= frames[0][0]) return frames[0].slice(1);
-    for (let i = 1; i < frames.length; i++) {
-      const a = frames[i - 1], b = frames[i];
-      if (p <= b[0]) {
-        const t = ease((p - a[0]) / (b[0] - a[0] || 1));
-        return a.slice(1).map((v, k) => v + (b[k + 1] - v) * t);
-      }
-    }
-    return frames[frames.length - 1].slice(1);
-  }
-  const ramp = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
-
+  const prods = $$('.sp'), texts = $$('.st'), railBtns = $$('#rail button');
+  const hero = $('#hero'), glow = $('#glow'), bignum = $('#bignum'), steam = $('#steam'), rail = $('#rail'), shadow = $('#shadow');
+  const N = prods.length, SPAN = N + .45, C0 = .9;           // scene i is centred at s = C0 + i
+  const COLORS = [[181, 18, 27], [190, 105, 40], [128, 70, 170], [214, 44, 34]];
+  const ramp = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+  const smooth = t => t * t * (3 - 2 * t);
   let vw = innerWidth, vh = innerHeight;
-  function place(el, [x, y, s, r, o]) {
-    el.style.transform = `translate(-50%,-50%) translate(${x * vw / 100}px,${y * vh / 100}px) scale(${s}) rotate(${r}deg)`;
-    el.style.opacity = o;
-  }
 
+  function storyTotal() { return story.offsetHeight - vh; }
   function renderStory() {
-    const total = story.offsetHeight - vh;
+    const total = storyTotal();
     const p = clamp((scrollY - story.offsetTop) / total, 0, 1);
-    const set = vw < 760 ? KF.mob : KF.desk;
+    const s = p * SPAN;
+    const mob = vw <= 820;
 
-    const c = interp(set.chai, p);
-    place(els.chai, c);
-    place(els.trio, interp(set.trio, p));
-    place(els.iced, interp(set.iced, p));
+    // hero
+    const ho = 1 - ramp(s, .05, .6);
+    hero.style.opacity = ho;
+    hero.style.transform = `translateY(${-s * 12}vh) scale(${1 - .08 * ramp(s, 0, .6)})`;
+    hero.style.visibility = ho <= 0 ? 'hidden' : 'visible';
 
-    // steam sits on the chai lid
-    const cupH = els.chai.offsetHeight * c[2];
-    const sx = c[0] * vw / 100, sy = c[1] * vh / 100 - cupH / 2 + 10;
-    els.steam.style.transform = `translate(-50%,-100%) translate(${sx}px,${sy}px) scale(${c[2]})`;
-    els.steam.style.opacity = (ramp(p, .16, .26) * (1 - ramp(p, .44, .56))).toFixed(3);
+    // glow colour follows the scene
+    const f = clamp(s - C0, 0, N - 1), k = Math.floor(f), t = f - k;
+    const c1 = COLORS[k], c2 = COLORS[Math.min(k + 1, N - 1)];
+    const col = c1.map((v, i) => Math.round(v + (c2[i] - v) * smooth(t)));
+    const gx = mob ? 50 : 58, gy = mob ? 42 : 54;
+    const intensity = .18 + .3 * ramp(s, .2, .9);
+    glow.style.background = `radial-gradient(38% 48% at ${gx}% ${gy}%, rgba(${col},${intensity}) 0%, rgba(${col},${intensity * .35}) 45%, transparent 75%), radial-gradient(60% 40% at 50% 110%, rgba(${col},.18), transparent 70%)`;
 
-    els.hint.style.opacity = 1 - ramp(p, 0, .06);
-    const w = ramp(p, .08, .22) * (1 - ramp(p, .4, .5));
-    els.word.style.opacity = w;
-    els.word.style.transform = `scale(${1.15 - .15 * ramp(p, .08, .3)})`;
+    let active = 0, best = 9, activeRect = null;
+    prods.forEach((el, i) => {
+      let d = s - (C0 + i);
+      if (i === N - 1 && d > 0) d = 0;
+      const a = Math.min(Math.abs(d), 1.2);
+      const o = 1 - smooth(clamp((a - .22) / .56, 0, 1));
+      const m = Math.max(0, a - .22);
+      let y, sc, r, bl;
+      if (d < 0) { y = m * 34; sc = 1 - .3 * Math.min(m, 1); r = 10 * m; bl = 18 * m; }      // next glass rises into place
+      else { y = -m * 16; sc = 1 + .1 * Math.min(m, 1); r = -6 * m; bl = 20 * m; }           // current glass dissolves upward
+      el.style.transform = `translate(-50%,-50%) translateY(${y}vh) scale(${sc}) rotate(${r}deg)`;
+      el.style.opacity = o;
+      el.style.filter = mob ? 'drop-shadow(0 30px 30px rgba(0,0,0,.6))' : `blur(${bl.toFixed(1)}px) drop-shadow(0 50px 50px rgba(0,0,0,.65))`;
+      if (Math.abs(d) < best) { best = Math.abs(d); active = i; }
 
-    const ci = ease(ramp(p, .52, .68));
-    els.copy.style.opacity = ci;
-    els.copy.style.transform = `translateX(-50%) translateY(${(1 - ci) * 40}px)`;
-    els.cta.classList.toggle('on', p > .7);
+      const tx = texts[i];
+      const to = 1 - smooth(clamp((a - .2) / .3, 0, 1));
+      tx.style.opacity = to;
+      tx.style.transform = (mob ? '' : 'translateY(-50%) ') + `translateY(${-d * (mob ? 50 : 90)}px)`;
+      tx.classList.toggle('on', to > .5);
+      $('.st-idx i', tx).style.setProperty('--k', to);
+
+      if (i === 0) {
+        const so = o * (1 - ramp(Math.abs(d), .12, .35));
+        steam.style.opacity = so.toFixed(3);
+        if (so > 0) {
+          const rc = el.getBoundingClientRect();
+          steam.style.transform = `translate(${rc.left + rc.width * .5 - 70}px,${rc.top - 150}px) scale(${rc.width / 300})`;
+        }
+      }
+    });
+
+    // floor shadow under the active product
+    const ap = prods[active], arc = ap.getBoundingClientRect();
+    shadow.style.transform = `translate(-50%,-50%) translateY(${arc.bottom - vh * (mob ? .42 : .52) - 8}px) scaleX(${Math.max(.3, arc.width / (vw * (mob ? .7 : .34)))})`;
+    shadow.style.opacity = (parseFloat(ap.style.opacity) * .9).toFixed(2);
+
+    bignum.textContent = '0' + (active + 1);
+    bignum.style.opacity = ramp(s, .45, .9);
+    rail.classList.toggle('on', s > .5);
+    railBtns.forEach((b, i) => b.classList.toggle('active', i === active && s > .5));
 
     document.body.classList.toggle('in-story', p < 1);
     hdr.classList.toggle('solid', scrollY > 30);
   }
+  railBtns.forEach((b, i) => b.addEventListener('click', () => {
+    scrollTo({ top: story.offsetTop + (C0 + i) / SPAN * storyTotal(), behavior: 'smooth' });
+  }));
 
   /* ---------- Franchise parallax ---------- */
   const fr = $('.fr-float'), frSec = $('#franchise');
@@ -119,12 +133,6 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { vw = innerWidth; vh = innerHeight; onScroll(); });
   renderStory();
-
-  /* ---------- Reveal on scroll ---------- */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
-  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
 
   /* ---------- Journey slider ---------- */
   const steps = [
@@ -183,35 +191,25 @@
   new IntersectionObserver(es => { inView = es[0].isIntersecting; inView ? restart() : clearInterval(timer); }, { threshold: .4 }).observe($('#jrSlider'));
   go(0);
 
-  /* ---------- Menu catalog (adds to the same cart as the order modal) ---------- */
-  const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
-  const catalog = {
-    'Cold Coffee': [['Frappe', 140, 'assets/img/iced-coffee.webp'], ['Hazelnut Frappe', 140, 'assets/img/drinks-trio.webp'], ['Brownie Shots', 160, U('1551024601-bec78aea704b')], ['Caramel Frappe', 160, U('1572490122747-3968b75cc699')]],
-    'Milkshakes': [['Chikku', 90, U('1553177595-4de2bb0842b9')], ['Mango Milkshake', 100, U('1571115177098-24ec42ed204d')], ['Dry Fruits Shake', 120, U('1572490122747-3968b75cc699')], ['Oreo Bonanza', 120, U('1553177595-4de2bb0842b9')]],
-    'Fried Chicken': [['Fried Chicken 1 Piece', 90, U('1626082927389-6cd097cdc6ec')], ['Snack Meal', 190, U('1626082927389-6cd097cdc6ec')], ['Dinner Meal', 360, U('1626082927389-6cd097cdc6ec')], ['Family Meal', 1080, U('1626082927389-6cd097cdc6ec')]],
-    'Burgers': [['Classic Chicken Burger', 120, 'assets/img/combo.webp'], ['Zinger Burger', 160, 'assets/img/burger-tray.webp'], ['BBQ Chicken Burger', 180, U('1568901346375-23c9450c58cd')], ['Monster Burger', 380, U('1568901346375-23c9450c58cd')]],
-    'Pizzas': [['BBQ Chicken Pizza (Small)', 260, U('1513104890138-7c749659a591')], ['Peri Peri Chicken Pizza (Small)', 290, U('1513104890138-7c749659a591')], ['Margherita Pizza (Small)', 300, U('1513104890138-7c749659a591')], ['Mexican Chicken Pizza (Small)', 370, U('1513104890138-7c749659a591')]]
-  };
-  const tabs = $('#tabs'), grid = $('#catalog');
-  function showCat(name) {
-    $$('.tab', tabs).forEach(t => t.classList.toggle('active', t.dataset.c === name));
-    grid.innerHTML = catalog[name].map(([n, p, img], i) => `
-      <article class="item" style="animation-delay:${i * 70}ms">
-        <div class="item-img"><img src="${img}" alt="${n}" loading="lazy"></div>
-        <h3>${n.replace(' (Small)', '')}</h3><p class="price">₹${p}${n.includes('(Small)') ? ' onwards' : ''}</p>
+  /* ---------- Signature picks (branded photos only — adds to the same cart as the order modal) ---------- */
+  const picks = [
+    ['Frappe', 140, 'iced-coffee.webp', 'Cold Coffee'],
+    ['Hazelnut Chocolate Frappe', 170, 'drinks-trio.webp', 'Cold Coffee'],
+    ['Zinger Burger', 160, 'burger-tray.webp', 'Burgers'],
+    ['Classic Chicken Burger', 120, 'combo.webp', 'Burgers']
+  ];
+  const grid = $('#catalog');
+  grid.innerHTML = picks.map(([n, p, img, tag], i) => `
+    <article class="item reveal" style="transition-delay:${i * 90}ms">
+      <div class="item-img"><span class="item-tag">${tag}</span><img src="assets/img/${img}" alt="${n}" loading="lazy"></div>
+      <div class="item-body">
+        <h3>${n}</h3><p class="price"><b>₹${p}</b></p>
         <div class="item-row">
           <div class="qty"><button data-d="-1" aria-label="Less">−</button><span>1</span><button data-d="1" aria-label="More">+</button></div>
           <button class="add" data-n="${n}" data-p="${p}">ADD TO CART</button>
         </div>
-      </article>`).join('');
-  }
-  Object.keys(catalog).forEach((c, i) => {
-    const b = document.createElement('button');
-    b.className = 'tab'; b.textContent = c; b.dataset.c = c;
-    b.onclick = () => showCat(c);
-    tabs.appendChild(b);
-  });
-  showCat('Cold Coffee');
+      </div>
+    </article>`).join('');
   grid.addEventListener('click', e => {
     const q = e.target.closest('.qty button');
     if (q) { const sp = $('span', q.parentElement); sp.textContent = Math.max(1, +sp.textContent + +q.dataset.d); return; }
@@ -220,7 +218,7 @@
       const sp = $('.qty span', a.parentElement), n = +sp.textContent;
       for (let k = 0; k < n; k++) updateCart(a.dataset.n, +a.dataset.p, 1);
       sp.textContent = 1;
-      showToast(`${n} × ${a.dataset.n.replace(' (Small)', '')} added to cart`);
+      showToast(`${n} × ${a.dataset.n} added to cart`);
       a.textContent = 'ADDED ✓'; setTimeout(() => a.textContent = 'ADD TO CART', 1200);
     }
   });
@@ -241,4 +239,10 @@
   window.closeLightbox = () => { $('#lightbox').classList.remove('on'); document.body.classList.remove('lock'); };
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeOrderModal(); closeFsMenu(); } });
   $('#orderModal').addEventListener('click', e => { if (e.target.id === 'orderModal') closeOrderModal(); });
+  /* ---------- Reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
 })();

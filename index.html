@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Lé Chai | Love in Every Sip — Premium Chai Café</title>
   <meta name="description" content="Love in Every Sip. Experience premium chai, loaded burgers, cold coffee and authentic Malabar snacks at affordable prices. Welcome to Lé Chai." />
-  <meta name="theme-color" content="#9A171B" />
+  <meta name="theme-color" content="#070707" />
   <meta property="og:title" content="Lé Chai | Love in Every Sip" />
   <meta property="og:description" content="Premium chai café experience at everyday prices. India & Middle East." />
   <meta property="og:image" content="assets/img/hero-chai.webp" />
   <link rel="icon" href="assets/img/logo-badge.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/cut-chai.webp" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -20,17 +20,17 @@
 
 <!-- ============ LOADER ============ -->
 <div id="loader" aria-hidden="true">
-  <img src="assets/img/logo-red.png" alt="Lé Chai" class="loader-logo" />
+  <img src="assets/img/logo-white.png" alt="Lé Chai" class="loader-logo" />
   <p class="loader-sub">PREMIUM CHAI CAFÉ</p>
-  <p class="loader-txt">L O A D I N G</p>
+  <p class="loader-txt">LOADING</p>
   <div class="loader-bar"><span id="loaderFill"></span></div>
 </div>
 
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
-  <a href="#top" class="hdr-logo" aria-label="Lé Chai home"><img src="assets/img/logo-red.png" alt="Lé Chai" /></a>
+  <a href="#top" class="hdr-logo" aria-label="Lé Chai home"><img src="assets/img/logo-white.png" alt="Lé Chai" /></a>
   <nav class="hdr-nav">
-    <a href="#about">About</a><a href="#journey">Journey</a><a href="#menu">Menu</a><a href="#branches">Branches</a><a href="#gallery">Gallery</a><a href="#franchise">Franchise</a>
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#menu">Signatures</a><a href="#branches">Branches</a><a href="#gallery">Gallery</a><a href="#franchise">Franchise</a>
   </nav>
   <div class="hdr-actions">
     <button class="icon-btn cart-btn" onclick="openOrderModal()" aria-label="Open cart">
@@ -46,7 +46,7 @@
   <nav>
     <a href="#about"><i>01</i>About</a>
     <a href="#journey"><i>02</i>Journey</a>
-    <a href="#menu"><i>03</i>Menu</a>
+    <a href="#menu"><i>03</i>Signatures</a>
     <a href="#founders"><i>04</i>Founders</a>
     <a href="#branches"><i>05</i>Branches</a>
     <a href="#gallery"><i>06</i>Gallery</a>
@@ -58,49 +58,78 @@
 
 <main id="top">
 
-<!-- ============ 01 SCROLL STORY (pinned) ============ -->
+<!-- ============ 01 SCROLL STORY — glass to glass ============ -->
 <section class="story" id="story">
   <div class="stage" id="stage">
-    <div class="stage-glow"></div>
+    <div class="glow" id="glow"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="bignum" id="bignum" aria-hidden="true">01</div>
 
-    <div class="scroll-hint" id="hint">
-      <span class="mouse"><span></span></span>
-      <p>SCROLL TO SIP</p>
+    <div class="hero" id="hero">
+      <p class="eyebrow">Premium Chai Café · India &amp; Middle East</p>
+      <h1 class="hero-title">Love in <em>every</em> sip</h1>
+      <p class="hero-sub">Four signatures. One unforgettable café.</p>
+      <div class="scroll-hint"><span class="mouse"><span></span></span><small>Scroll to sip</small></div>
     </div>
 
-    <h1 class="big-word" id="bigWord" aria-hidden="true"><span>LOVE IN</span><span>EVERY SIP</span></h1>
-
-    <div class="intro-copy" id="introCopy">
-      <h2>PREMIUM CHAI CAFÉ<br /><span>LOVE IN EVERY SIP</span></h2>
-      <div class="feat-row">
-        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span><b>Signature<br/>Chai</b></div>
-        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Luxury<br/>Ambience</b></div>
-        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9-9 9z"/><path d="M9 12h6M12 9v6"/></svg></span><b>Everyday<br/>Prices</b></div>
-      </div>
-      <p>Signature teas, loaded burgers, chilled frappes and authentic Malabar snacks, served in a luxury café at pocket-friendly prices.</p>
+    <div class="prods">
+      <div class="shadow" id="shadow"></div>
+      <img src="assets/img/cut-chai.webp" alt="Lé Chai signature chai" class="sp" data-i="0" />
+      <img src="assets/img/cut-iced.webp" alt="Lé Chai iced coffee" class="sp" data-i="1" />
+      <img src="assets/img/cut-trio.webp" alt="Lé Chai frappes and bubble tea" class="sp" data-i="2" />
+      <img src="assets/img/cut-burger.webp" alt="Lé Chai zinger burger and loaded fries" class="sp" data-i="3" />
+      <div class="steam" id="steam"><i></i><i></i><i></i></div>
     </div>
 
-    <img src="assets/img/cut-chai.webp" alt="Lé Chai signature chai" class="prod" id="pChai" />
-    <div class="steam" id="steam"><i></i><i></i><i></i></div>
-    <img src="assets/img/cut-trio.webp" alt="Lé Chai frappes and bubble tea" class="prod" id="pTrio" />
-    <img src="assets/img/cut-iced.webp" alt="Lé Chai iced coffee" class="prod" id="pIced" />
-
-    <div class="story-cta" id="storyCta">
-      <button class="btn btn-red" onclick="openOrderModal()">Order Now</button>
-      <a href="#menu" class="btn btn-line">Explore Menu</a>
+    <div class="scenes">
+      <article class="st" data-i="0">
+        <span class="st-idx">01 <i></i> 04</span>
+        <small>Hot · Signature</small>
+        <h2>Signature <em>Chai</em></h2>
+        <p>Strong leaves slow-brewed with cardamom, cinnamon and ginger. The cup that started it all.</p>
+        <div class="st-row"><b>Brewed fresh to order</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
+      </article>
+      <article class="st" data-i="1">
+        <span class="st-idx">02 <i></i> 04</span>
+        <small>Cold Bar</small>
+        <h2>Iced <em>Coffee</em></h2>
+        <p>Bold coffee poured over ice. Cold, clean and dangerously smooth.</p>
+        <div class="st-row"><b>From ₹140</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
+      </article>
+      <article class="st" data-i="2">
+        <span class="st-idx">03 <i></i> 04</span>
+        <small>Frappes · Bubble Tea</small>
+        <h2>Chilled <em>Creations</em></h2>
+        <p>Hazelnut, chocolate and taro. Three moods, one counter.</p>
+        <div class="st-row"><b>From ₹140</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
+      </article>
+      <article class="st" data-i="3">
+        <span class="st-idx">04 <i></i> 04</span>
+        <small>Burgers · Loaded Fries</small>
+        <h2>Loaded <em>Bites</em></h2>
+        <p>Crispy zinger, molten cheese and loaded fries. Chai's favourite partner.</p>
+        <div class="st-row"><b>From ₹120</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
+      </article>
     </div>
+
+    <nav class="rail" id="rail" aria-label="Signatures">
+      <button data-i="0"><i></i><span>Signature Chai</span></button>
+      <button data-i="1"><i></i><span>Iced Coffee</span></button>
+      <button data-i="2"><i></i><span>Chilled Creations</span></button>
+      <button data-i="3"><i></i><span>Loaded Bites</span></button>
+    </nav>
   </div>
 </section>
 
 <!-- ============ 02 ABOUT ============ -->
 <section class="about" id="about">
   <div class="about-media reveal">
-    <img src="assets/img/drinks-trio.webp" alt="Lé Chai frappes and bubble tea" loading="lazy" />
+    <img src="assets/img/hero-chai.webp" alt="Lé Chai signature chai in the café" loading="lazy" />
     <div class="about-chip"><b>India &amp; Middle East</b><span>Franchise café network</span></div>
   </div>
   <div class="about-text">
     <p class="kicker reveal">About Lé Chai</p>
-    <h2 class="h2 reveal">LUXURY FEEL.<br /><span class="red">EVERYDAY PRICES.</span></h2>
+    <h2 class="h2 reveal">Luxury feel.<br /><em>Everyday prices.</em></h2>
     <p class="reveal">At Lé Chai, we believe that a premium café experience shouldn't come with a hefty price tag. We blend the rich heritage of authentic teas with the comforting bite of modern fast food and traditional Malabar snacks.</p>
     <p class="reveal">Step into our aesthetically crafted spaces, designed for modern conversations, quick hangouts, and memorable bites. High-quality ingredients, impeccable hygiene, and affordable luxury: that is the Lé Chai promise.</p>
     <div class="pill-grid reveal">
@@ -118,7 +147,7 @@
 <!-- ============ 03 JOURNEY ============ -->
 <section class="journey" id="journey">
   <div class="sec-head reveal">
-    <h2 class="h2">FROM LEAF <span class="red">TO CUP</span></h2>
+    <h2 class="h2">From leaf <em>to cup</em></h2>
     <p>Every cup goes through the same careful steps, from the first leaf to the moment it reaches you.</p>
   </div>
 
@@ -132,24 +161,24 @@
   <div class="jr-caption" id="jrCaption"><h4></h4><p></p></div>
 </section>
 
-<!-- ============ 04 MENU / CATALOG ============ -->
+<!-- ============ 04 SIGNATURE PICKS ============ -->
 <section class="menu" id="menu">
   <div class="sec-head reveal">
     <p class="kicker">Our Offerings</p>
-    <h2 class="h2">PREMIUM TASTE, <span class="red">AFFORDABLE PRICES</span></h2>
+    <h2 class="h2">Premium taste, <em>affordable</em> prices</h2>
+    <p>Our signatures, ready to order. The full menu has 30+ categories.</p>
   </div>
-  <div class="tabs reveal" id="tabs"></div>
   <div class="catalog" id="catalog"></div>
   <div class="center reveal">
-    <button class="btn btn-black" onclick="openOrderModal()">View Full Menu &amp; Order</button>
+    <button class="btn btn-line" onclick="openOrderModal()">View Full Menu &amp; Order</button>
   </div>
 </section>
 
 <!-- ============ 05 FOUNDERS ============ -->
 <section class="founders" id="founders">
-  <div class="sec-head light reveal">
+  <div class="sec-head reveal">
     <p class="kicker">The Visionaries</p>
-    <h2 class="h2">MEET OUR <span class="red">FOUNDERS</span></h2>
+    <h2 class="h2">Meet our <em>founders</em></h2>
   </div>
   <div class="f-grid">
     <article class="f-card reveal">
@@ -169,7 +198,7 @@
 <section class="branches" id="branches">
   <div class="sec-head reveal">
     <p class="kicker">Visit Us</p>
-    <h2 class="h2">OUR <span class="red">LOCATIONS</span></h2>
+    <h2 class="h2">Our <em>locations</em></h2>
     <p>Find your nearest Lé Chai and step into a world of exquisite taste and comfort.</p>
   </div>
   <div class="b-grid">
@@ -197,9 +226,9 @@
 
 <!-- ============ 07 GALLERY ============ -->
 <section class="gallery" id="gallery">
-  <div class="sec-head light reveal">
+  <div class="sec-head reveal">
     <p class="kicker">Visuals</p>
-    <h2 class="h2">THE LÉ CHAI <span class="red">EXPERIENCE</span></h2>
+    <h2 class="h2">The Lé Chai <em>experience</em></h2>
   </div>
   <div class="g-row"><div class="g-track" id="gTrack">
     <figure onclick="openLightbox(this)"><img src="assets/img/hero-chai.webp" alt="Signature chai" loading="lazy" /></figure>
@@ -220,7 +249,7 @@
   <img src="assets/img/cut-burger.webp" alt="" class="fr-float" aria-hidden="true" loading="lazy" />
   <div class="fr-inner reveal">
     <p class="kicker light">Partner With Us</p>
-    <h2 class="h2">JOIN THE<br />LÉ CHAI FAMILY</h2>
+    <h2 class="h2">Join the<br /><em>Lé Chai family</em></h2>
     <p>Become a franchise partner with a brand that combines a highly profitable café model with affordable premium offerings. Start your journey today!</p>
     <div class="fr-perks"><span>High ROI</span><span>Brand Support</span><span>Full Training</span><span>Marketing Help</span></div>
     <a href="#enquiry" class="btn btn-white">Apply for Franchise Now</a>
@@ -230,7 +259,7 @@
 <!-- ============ 09 CONTACT ============ -->
 <section class="contact" id="enquiry">
   <div class="c-card reveal">
-    <h2 class="c-title">CONTACT US</h2>
+    <h2 class="c-title">Contact <em>us</em></h2>
     <p class="c-sub">CONNECT DIRECTLY ON WHATSAPP • FAST RESPONSE</p>
     <a class="wa-row" href="https://wa.me/917892782154" target="_blank" rel="noopener">
       <span class="wa-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.2 1.5z"/></svg></span>
@@ -270,7 +299,7 @@
 <!-- ============ 11 APP ============ -->
 <section class="app reveal">
   <div>
-    <h2 class="h2">GET THE LÉ CHAI <span class="red">APP</span></h2>
+    <h2 class="h2">Get the Lé Chai <em>app</em></h2>
     <p>Enjoy the taste of Lé Chai anytime, anywhere. Install the app for quick access to the menu, offers and updates.</p>
   </div>
   <a class="btn btn-black" href="https://niyazio.com/apps/lechai.apk">
