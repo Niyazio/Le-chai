@@ -37,8 +37,8 @@
   /* ---------- Scroll story: glass to glass ---------- */
   const story = $('#story');
   const prods = $$('.sp'), texts = $$('.st'), railBtns = $$('#rail button');
-  const hero = $('#hero'), glow = $('#glow'), bignum = $('#bignum'), steam = $('#steam'), rail = $('#rail'), shadow = $('#shadow');
-  const N = prods.length, SPAN = N + .45, C0 = .9;           // scene i is centred at s = C0 + i
+  const hero = $('#hero'), heroBg = $('#heroBg'), hint = $('#hint'), glow = $('#glow'), bignum = $('#bignum'), steam = $('#steam'), rail = $('#rail'), shadow = $('#shadow');
+  const N = prods.length, SPAN = N + .55, C0 = 1.05;           // scene i is centred at s = C0 + i
   const COLORS = [[181, 18, 27], [190, 105, 40], [128, 70, 170], [214, 44, 34]];
   const ramp = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
   const smooth = t => t * t * (3 - 2 * t);
@@ -52,10 +52,15 @@
     const mob = vw <= 820;
 
     // hero
-    const ho = 1 - ramp(s, .05, .6);
+    const ho = 1 - ramp(s, .02, .4);
     hero.style.opacity = ho;
     hero.style.transform = `translateY(${-s * 12}vh) scale(${1 - .08 * ramp(s, 0, .6)})`;
     hero.style.visibility = ho <= 0 ? 'hidden' : 'visible';
+    const hb = 1 - ramp(s, .08, .62);
+    heroBg.style.opacity = hb;
+    heroBg.style.transform = `scale(${1 + .12 * ramp(s, 0, .8)})`;
+    heroBg.style.visibility = hb <= 0 ? 'hidden' : 'visible';
+    hint.style.opacity = 1 - ramp(s, 0, .15);
 
     // glow colour follows the scene
     const f = clamp(s - C0, 0, N - 1), k = Math.floor(f), t = f - k;
@@ -137,7 +142,7 @@
   /* ---------- Journey slider ---------- */
   const steps = [
     { img: 'chai-spice.webp', title: 'Premium Leaves & Whole Spices', text: 'Strong tea leaves with cardamom, cinnamon, star anise and cloves. Only what a real chai needs.', tag: ['HANDPICKED', 'Real spices, no shortcuts'] },
-    { img: 'hero-chai.webp', title: 'Brewed Slow, Served Hot', text: 'Every cup is brewed fresh on order for that deep colour and rich aroma.', tag: ['FRESHLY BREWED', 'Made to order, every time'] },
+    { img: 'hero-main.webp', title: 'Brewed Slow, Served Hot', text: 'Every cup is brewed fresh on order for that deep colour and rich aroma.', tag: ['FRESHLY BREWED', 'Made to order, every time'] },
     { img: 'chai-pazhampori.webp', title: 'Malabar Classics', text: 'Golden pazham pori and coastal snacks, the way chai was always meant to be enjoyed.', tag: ['AUTHENTIC', 'Traditional Malabar snacks'] },
     { img: 'chai-cutlet.webp', title: 'Perfect Pairings', text: 'Crispy bites and hot chai. Some combinations never fail.', tag: ['PAIRINGS', 'Chai + crispy bites'] },
     { img: 'drinks-trio.webp', title: 'Chilled Creations', text: 'Frappes, iced coffee and bubble tea for the days chai needs to be cold.', tag: ['COLD BAR', 'Frappes · Iced · Bubble tea'] },
@@ -150,7 +155,7 @@
   steps.forEach(s => {
     track.insertAdjacentHTML('beforeend', `<div class="jr-slide"><img src="assets/img/${s.img}" alt="${s.title}" loading="lazy"><div class="tag"><span class="tag-ic">${shield}</span><div><small>${s.tag[0]}</small><b>${s.tag[1]}</b></div></div></div>`);
   });
-  track.insertAdjacentHTML('beforeend', `<div class="jr-slide final"><img src="assets/img/hero-chai.webp" alt=""><div class="jr-final"><img src="assets/img/logo-white.png" alt="Lé Chai"><h3>FROM LEAF. WITH LOVE. TO YOU.</h3><p>Every cup follows the same careful journey.</p><button class="btn btn-white" id="jrReplay">↻ Replay Journey</button></div></div>`);
+  track.insertAdjacentHTML('beforeend', `<div class="jr-slide final"><img src="assets/img/hero-main.webp" alt=""><div class="jr-final"><img src="assets/img/logo-label.png" alt="Lé Chai"><h3>From leaf. With love. <em>To you.</em></h3><button class="btn btn-red" id="jrReplay">↻ Replay Journey</button></div></div>`);
   const total = steps.length + 1;
   for (let i = 0; i < total; i++) {
     const d = document.createElement('button');
@@ -166,7 +171,7 @@
     $$('.jr-slide', track).forEach((s, k) => s.classList.toggle('active', k === cur));
     $$('.jr-dot', dots).forEach((d, k) => { d.classList.toggle('done', k < cur); d.classList.toggle('cur', k === cur); });
     $('#jrFill').style.width = (cur / (total - 1) * 100) + '%';
-    const s = steps[cur] || { title: 'From leaf. With love. To you.', text: 'A carefully crafted journey from the finest leaves to your favourite cup.' };
+    const s = steps[cur] || { title: 'Love in every sip', text: 'A carefully crafted journey from the finest leaves to your favourite cup.' };
     cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
     $('h4', cap).textContent = s.title; $('p', cap).textContent = s.text;
     if (user) restart();
@@ -193,11 +198,14 @@
 
   /* ---------- Signature picks (branded photos only — adds to the same cart as the order modal) ---------- */
   const picks = [
-    ['Frappe', 140, 'iced-coffee.webp', 'Cold Coffee'],
-    ['Hazelnut Chocolate Frappe', 170, 'drinks-trio.webp', 'Cold Coffee'],
-    ['Zinger Burger', 160, 'burger-tray.webp', 'Burgers'],
-    ['Classic Chicken Burger', 120, 'combo.webp', 'Burgers']
+    ['Hazelnut Chocolate Frappe', 170, 'm-choc-frappe.webp', 'Cold Coffee'],
+    ['Caramel Frappe', 160, 'm-caramel-frappe.webp', 'Cold Coffee'],
+    ['Zinger Burger', 160, 'm-zinger.webp', 'Burgers'],
+    ['Overloaded Chicken French Fries', 220, 'm-loaded-fries.webp', 'Starters'],
+    ['Classic Chicken Burger', 120, 'm-classic-burger.webp', 'Burgers'],
+    ['French Fries', 100, 'm-fries.webp', 'Starters']
   ];
+
   const grid = $('#catalog');
   grid.innerHTML = picks.map(([n, p, img, tag], i) => `
     <article class="item reveal" style="transition-delay:${i * 90}ms">
@@ -239,9 +247,34 @@
   window.closeLightbox = () => { $('#lightbox').classList.remove('on'); document.body.classList.remove('lock'); };
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeOrderModal(); closeFsMenu(); } });
   $('#orderModal').addEventListener('click', e => { if (e.target.id === 'orderModal') closeOrderModal(); });
+  /* ---------- Embers (floating particles in the story) ---------- */
+  const emb = $('#embers');
+  if (emb) for (let i = 0; i < 22; i++) {
+    const e = document.createElement('i');
+    const sz = 2 + Math.random() * 4;
+    e.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s;opacity:${.25 + Math.random() * .6}`;
+    emb.appendChild(e);
+  }
+
+  /* ---------- Cursor glow + card tilt (desktop only) ---------- */
+  const fine = matchMedia('(pointer:fine)').matches;
+  const cg = $('#cursorGlow');
+  if (fine && cg) {
+    addEventListener('pointermove', e => { cg.style.transform = `translate(${e.clientX - 300}px,${e.clientY - 300}px)`; cg.style.opacity = 1; }, { passive: true });
+    document.addEventListener('pointerleave', () => cg.style.opacity = 0);
+  }
+  if (fine) $$('.item, .f-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+      card.style.setProperty('--mx', (x + .5) * 100 + '%'); card.style.setProperty('--my', (y + .5) * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('active'); io.unobserve(e.target); }
+    if (e.isIntersecting) { const t = e.target; t.classList.add('active'); io.unobserve(t); setTimeout(() => t.style.transitionDelay = '0ms', 1600); }
   }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
 

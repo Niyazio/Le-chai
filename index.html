@@ -8,19 +8,19 @@
   <meta name="theme-color" content="#070707" />
   <meta property="og:title" content="Lé Chai | Love in Every Sip" />
   <meta property="og:description" content="Premium chai café experience at everyday prices. India & Middle East." />
-  <meta property="og:image" content="assets/img/hero-chai.webp" />
-  <link rel="icon" href="assets/img/logo-badge.webp" />
+  <meta property="og:image" content="assets/img/hero-main.webp" />
+  <link rel="icon" href="assets/img/logo-label.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/img/cut-chai.webp" />
+  <link rel="preload" as="image" href="assets/img/hero-main.webp" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-loading">
 
 <!-- ============ LOADER ============ -->
 <div id="loader" aria-hidden="true">
-  <img src="assets/img/logo-white.png" alt="Lé Chai" class="loader-logo" />
+  <img src="assets/img/logo-label.png" alt="Lé Chai" class="loader-logo" />
   <p class="loader-sub">PREMIUM CHAI CAFÉ</p>
   <p class="loader-txt">LOADING</p>
   <div class="loader-bar"><span id="loaderFill"></span></div>
@@ -28,7 +28,7 @@
 
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
-  <a href="#top" class="hdr-logo" aria-label="Lé Chai home"><img src="assets/img/logo-white.png" alt="Lé Chai" /></a>
+  <a href="#top" class="hdr-logo" aria-label="Lé Chai home"><img src="assets/img/logo-label.png" alt="Lé Chai" /></a>
   <nav class="hdr-nav">
     <a href="#about">About</a><a href="#journey">Journey</a><a href="#menu">Signatures</a><a href="#branches">Branches</a><a href="#gallery">Gallery</a><a href="#franchise">Franchise</a>
   </nav>
@@ -56,6 +56,7 @@
   <button class="btn btn-red" onclick="closeFsMenu();openOrderModal()">Order Now</button>
 </div>
 
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <main id="top">
 
 <!-- ============ 01 SCROLL STORY — glass to glass ============ -->
@@ -65,12 +66,15 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="bignum" id="bignum" aria-hidden="true">01</div>
 
+    <div class="hero-bg" id="heroBg"><img src="assets/img/hero-main.webp" alt="Lé Chai signature chai, freshly brewed" /></div>
     <div class="hero" id="hero">
       <p class="eyebrow">Premium Chai Café · India &amp; Middle East</p>
-      <h1 class="hero-title">Love in <em>every</em> sip</h1>
-      <p class="hero-sub">Four signatures. One unforgettable café.</p>
-      <div class="scroll-hint"><span class="mouse"><span></span></span><small>Scroll to sip</small></div>
+      <h1 class="hero-title"><span>Love in</span> <span><em>every</em> sip</span></h1>
+      <p class="hero-sub">Slow-brewed signature chai, chilled creations and loaded bites, in a café that feels like luxury.</p>
+      <div class="hero-cta"><button class="btn btn-red" onclick="openOrderModal()">Order Now</button><a href="#menu" class="btn btn-line">Explore Menu</a></div>
     </div>
+    <div class="scroll-hint" id="hint"><span class="mouse"><span></span></span><small>Scroll to sip</small></div>
+    <div class="embers" id="embers" aria-hidden="true"></div>
 
     <div class="prods">
       <div class="shadow" id="shadow"></div>
@@ -92,7 +96,7 @@
       <article class="st" data-i="1">
         <span class="st-idx">02 <i></i> 04</span>
         <small>Cold Bar</small>
-        <h2>Iced <em>Coffee</em></h2>
+        <h2>Cold <em>Coffee</em></h2>
         <p>Bold coffee poured over ice. Cold, clean and dangerously smooth.</p>
         <div class="st-row"><b>From ₹140</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
       </article>
@@ -114,7 +118,7 @@
 
     <nav class="rail" id="rail" aria-label="Signatures">
       <button data-i="0"><i></i><span>Signature Chai</span></button>
-      <button data-i="1"><i></i><span>Iced Coffee</span></button>
+      <button data-i="1"><i></i><span>Cold Coffee</span></button>
       <button data-i="2"><i></i><span>Chilled Creations</span></button>
       <button data-i="3"><i></i><span>Loaded Bites</span></button>
     </nav>
@@ -124,7 +128,7 @@
 <!-- ============ 02 ABOUT ============ -->
 <section class="about" id="about">
   <div class="about-media reveal">
-    <img src="assets/img/hero-chai.webp" alt="Lé Chai signature chai in the café" loading="lazy" />
+    <img src="assets/img/hero-main.webp" alt="Lé Chai signature chai in the café" loading="lazy" />
     <div class="about-chip"><b>India &amp; Middle East</b><span>Franchise café network</span></div>
   </div>
   <div class="about-text">
@@ -231,7 +235,7 @@
     <h2 class="h2">The Lé Chai <em>experience</em></h2>
   </div>
   <div class="g-row"><div class="g-track" id="gTrack">
-    <figure onclick="openLightbox(this)"><img src="assets/img/hero-chai.webp" alt="Signature chai" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/hero-main.webp" alt="Signature chai" loading="lazy" /></figure>
     <figure onclick="openLightbox(this)"><img src="assets/img/chai-snack.webp" alt="Chai with Malabar snacks" loading="lazy" /></figure>
     <figure onclick="openLightbox(this)"><img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130638.png" alt="Lé Chai café" loading="lazy" /></figure>
     <figure onclick="openLightbox(this)"><img src="assets/img/combo.webp" alt="Burger combo" loading="lazy" /></figure>
@@ -252,7 +256,7 @@
     <h2 class="h2">Join the<br /><em>Lé Chai family</em></h2>
     <p>Become a franchise partner with a brand that combines a highly profitable café model with affordable premium offerings. Start your journey today!</p>
     <div class="fr-perks"><span>High ROI</span><span>Brand Support</span><span>Full Training</span><span>Marketing Help</span></div>
-    <a href="#enquiry" class="btn btn-white">Apply for Franchise Now</a>
+    <a href="#enquiry" class="btn btn-dark">Apply for Franchise Now</a>
   </div>
 </section>
 
@@ -302,7 +306,7 @@
     <h2 class="h2">Get the Lé Chai <em>app</em></h2>
     <p>Enjoy the taste of Lé Chai anytime, anywhere. Install the app for quick access to the menu, offers and updates.</p>
   </div>
-  <a class="btn btn-black" href="https://niyazio.com/apps/lechai.apk">
+  <a class="btn btn-red" href="https://niyazio.com/apps/lechai.apk">
     <svg viewBox="0 0 24 24" class="ic-inline"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download Android App
   </a>
 </section>
@@ -313,7 +317,7 @@
 <footer class="ftr">
   <div class="ftr-top">
     <div class="ftr-brand">
-      <img src="assets/img/logo-white.png" alt="Lé Chai" />
+      <img src="assets/img/logo-label.png" alt="Lé Chai" />
       <p>Premium café vibes at affordable prices. Enjoy our signature teas, loaded burgers, and authentic Malabar snacks.</p>
     </div>
     <div><h5>Quick Links</h5><a href="#about">About Us</a><a href="#menu">Our Menu</a><a href="#branches">Locations</a><a href="#franchise">Franchise</a></div>
