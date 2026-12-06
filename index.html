@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#070707" />
   <meta property="og:title" content="Lé Chai | Love in Every Sip" />
   <meta property="og:description" content="Premium chai café experience at everyday prices. India & Middle East." />
-  <meta property="og:image" content="assets/img/hero-main.webp" />
+  <meta property="og:image" content="assets/img/og.jpg" />
   <link rel="icon" href="assets/img/logo-label.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,7 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="bignum" id="bignum" aria-hidden="true">01</div>
 
-    <div class="hero-bg" id="heroBg"><img src="assets/img/hero-main.webp" alt="Lé Chai signature chai, freshly brewed" /></div>
+    <div class="hero-bg" id="heroBg"><picture><source media="(min-width:821px)" srcset="assets/img/hero-desktop.webp" /><img src="assets/img/hero-main.webp" alt="Lé Chai signature chai, freshly brewed" /></picture></div>
     <div class="hero" id="hero">
       <p class="eyebrow">Premium Chai Café · India &amp; Middle East</p>
       <h1 class="hero-title"><span>Love in</span> <span><em>every</em> sip</span></h1>
@@ -79,9 +79,9 @@
     <div class="prods">
       <div class="shadow" id="shadow"></div>
       <img src="assets/img/cut-chai.webp" alt="Lé Chai signature chai" class="sp" data-i="0" />
-      <img src="assets/img/cut-iced.webp" alt="Lé Chai iced coffee" class="sp" data-i="1" />
-      <img src="assets/img/cut-trio.webp" alt="Lé Chai frappes and bubble tea" class="sp" data-i="2" />
-      <img src="assets/img/cut-burger.webp" alt="Lé Chai zinger burger and loaded fries" class="sp" data-i="3" />
+      <img src="assets/img/cut-frappe.webp" alt="Lé Chai hazelnut chocolate frappe" class="sp" data-i="1" />
+      <img src="assets/img/cut-trio2.webp" alt="Lé Chai chocolate frappe, caramel frappe and taro bubble tea" class="sp" data-i="2" />
+      <img src="assets/img/cut-tray-b.webp" alt="Lé Chai zinger burger meal with fries and chai" class="sp" data-i="3" />
       <div class="steam" id="steam"><i></i><i></i><i></i></div>
     </div>
 
@@ -95,30 +95,30 @@
       </article>
       <article class="st" data-i="1">
         <span class="st-idx">02 <i></i> 04</span>
-        <small>Cold Bar</small>
-        <h2>Cold <em>Coffee</em></h2>
-        <p>Bold coffee poured over ice. Cold, clean and dangerously smooth.</p>
-        <div class="st-row"><b>From ₹140</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
+        <small>Cold Bar · Signature</small>
+        <h2>Hazelnut <em>Frappe</em></h2>
+        <p>Chocolate and hazelnut blended thick, crowned with cream and crushed hazelnuts.</p>
+        <div class="st-row"><b>₹170</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
       </article>
       <article class="st" data-i="2">
         <span class="st-idx">03 <i></i> 04</span>
-        <small>Frappes · Bubble Tea</small>
+        <small>Chocolate · Caramel · Taro</small>
         <h2>Chilled <em>Creations</em></h2>
-        <p>Hazelnut, chocolate and taro. Three moods, one counter.</p>
+        <p>Chocolate, caramel and taro bubble tea. Three moods, one counter.</p>
         <div class="st-row"><b>From ₹140</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
       </article>
       <article class="st" data-i="3">
         <span class="st-idx">04 <i></i> 04</span>
-        <small>Burgers · Loaded Fries</small>
+        <small>Burger · Fries · Chai</small>
         <h2>Loaded <em>Bites</em></h2>
-        <p>Crispy zinger, molten cheese and loaded fries. Chai's favourite partner.</p>
+        <p>Crispy zinger, molten cheese, golden fries and a hot chai on the side. The perfect meal.</p>
         <div class="st-row"><b>From ₹120</b><button class="btn btn-red sm" onclick="openOrderModal()">Order Now</button></div>
       </article>
     </div>
 
     <nav class="rail" id="rail" aria-label="Signatures">
       <button data-i="0"><i></i><span>Signature Chai</span></button>
-      <button data-i="1"><i></i><span>Cold Coffee</span></button>
+      <button data-i="1"><i></i><span>Hazelnut Frappe</span></button>
       <button data-i="2"><i></i><span>Chilled Creations</span></button>
       <button data-i="3"><i></i><span>Loaded Bites</span></button>
     </nav>
@@ -205,6 +205,7 @@
     <h2 class="h2">Our <em>locations</em></h2>
     <p>Find your nearest Lé Chai and step into a world of exquisite taste and comfort.</p>
   </div>
+  <div class="b-banner reveal"><img src="assets/img/storefront-b.webp" alt="Lé Chai café exterior at night" loading="lazy" /></div>
   <div class="b-grid">
     <article class="b-card reveal">
       <span class="b-no">01</span><h3>Bangalore</h3>
@@ -235,22 +236,21 @@
     <h2 class="h2">The Lé Chai <em>experience</em></h2>
   </div>
   <div class="g-row"><div class="g-track" id="gTrack">
+    <figure onclick="openLightbox(this)"><img src="assets/img/g1-storefront.webp" alt="Lé Chai café storefront" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g3-pouring.webp" alt="Chai poured into a Lé Chai cup" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g2-cafe.webp" alt="Friends at Lé Chai café" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g8-cold-bar.webp" alt="Lé Chai frappes and bubble tea" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g4-pazhampori.webp" alt="Chai with pazham pori" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g7-kitchen.webp" alt="Lé Chai kitchen" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g6-burger.webp" alt="Zinger burger meal" loading="lazy" /></figure>
+    <figure onclick="openLightbox(this)"><img src="assets/img/g5-snacks.webp" alt="Chai with samosa and cutlet" loading="lazy" /></figure>
     <figure onclick="openLightbox(this)"><img src="assets/img/hero-main.webp" alt="Signature chai" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/img/chai-snack.webp" alt="Chai with Malabar snacks" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130638.png" alt="Lé Chai café" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/img/combo.webp" alt="Burger combo" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130557.png" alt="Lé Chai café" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/img/iced-coffee.webp" alt="Iced coffee" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130614.png" alt="Lé Chai café" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/img/chai-pazhampori.webp" alt="Chai with pazham pori" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="https://niyazio.com/wp-content/uploads/2026/03/IMG_20260308_130540.png" alt="Lé Chai café" loading="lazy" /></figure>
-    <figure onclick="openLightbox(this)"><img src="assets/img/burger-tray.webp" alt="Burger and loaded fries" loading="lazy" /></figure>
   </div></div>
 </section>
 
 <!-- ============ 08 FRANCHISE ============ -->
 <section class="franchise" id="franchise">
-  <img src="assets/img/cut-burger.webp" alt="" class="fr-float" aria-hidden="true" loading="lazy" />
+  <figure class="fr-store"><img src="assets/img/storefront-a.webp" alt="Lé Chai franchise storefront" loading="lazy" /><figcaption>Your Lé Chai, ready to open</figcaption></figure>
   <div class="fr-inner reveal">
     <p class="kicker light">Partner With Us</p>
     <h2 class="h2">Join the<br /><em>Lé Chai family</em></h2>

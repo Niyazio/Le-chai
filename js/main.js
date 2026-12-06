@@ -8,7 +8,7 @@
 
   /* ---------- Loader ---------- */
   const fill = $('#loaderFill');
-  const critical = ['assets/img/cut-chai.webp', 'assets/img/cut-trio.webp', 'assets/img/cut-iced.webp', 'assets/img/logo-red.png'];
+  const critical = [(innerWidth > 820 ? 'assets/img/hero-desktop.webp' : 'assets/img/hero-main.webp'), 'assets/img/cut-chai.webp', 'assets/img/cut-frappe.webp', 'assets/img/logo-label.png'];
   let loaded = 0, shown = 0;
   const t0 = performance.now();
   critical.forEach(src => { const i = new Image(); i.onload = i.onerror = () => loaded++; i.src = src; });
@@ -39,7 +39,7 @@
   const prods = $$('.sp'), texts = $$('.st'), railBtns = $$('#rail button');
   const hero = $('#hero'), heroBg = $('#heroBg'), hint = $('#hint'), glow = $('#glow'), bignum = $('#bignum'), steam = $('#steam'), rail = $('#rail'), shadow = $('#shadow');
   const N = prods.length, SPAN = N + .55, C0 = 1.05;           // scene i is centred at s = C0 + i
-  const COLORS = [[181, 18, 27], [190, 105, 40], [128, 70, 170], [214, 44, 34]];
+  const COLORS = [[181, 18, 27], [150, 82, 38], [128, 70, 170], [214, 44, 34]];
   const ramp = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
   const smooth = t => t * t * (3 - 2 * t);
   let vw = innerWidth, vh = innerHeight;
@@ -120,13 +120,13 @@
   }));
 
   /* ---------- Franchise parallax ---------- */
-  const fr = $('.fr-float'), frSec = $('#franchise');
+  const fr = $('.fr-store'), frSec = $('#franchise');
   function renderParallax() {
     if (!fr) return;
     const r = frSec.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh) return;
     const t = (r.top + r.height / 2 - vh / 2) / vh;
-    fr.style.transform = `translateY(${t * 80}px) rotate(${t * -8}deg)`;
+    fr.style.transform = (innerWidth > 820 ? 'translateY(-50%) ' : '') + `translateY(${t * 50}px) rotate(${2 - t * 4}deg)`;
   }
 
   let ticking = false;
@@ -141,14 +141,14 @@
 
   /* ---------- Journey slider ---------- */
   const steps = [
-    { img: 'chai-spice.webp', title: 'Premium Leaves & Whole Spices', text: 'Strong tea leaves with cardamom, cinnamon, star anise and cloves. Only what a real chai needs.', tag: ['HANDPICKED', 'Real spices, no shortcuts'] },
-    { img: 'hero-main.webp', title: 'Brewed Slow, Served Hot', text: 'Every cup is brewed fresh on order for that deep colour and rich aroma.', tag: ['FRESHLY BREWED', 'Made to order, every time'] },
-    { img: 'chai-pazhampori.webp', title: 'Malabar Classics', text: 'Golden pazham pori and coastal snacks, the way chai was always meant to be enjoyed.', tag: ['AUTHENTIC', 'Traditional Malabar snacks'] },
-    { img: 'chai-cutlet.webp', title: 'Perfect Pairings', text: 'Crispy bites and hot chai. Some combinations never fail.', tag: ['PAIRINGS', 'Chai + crispy bites'] },
-    { img: 'drinks-trio.webp', title: 'Chilled Creations', text: 'Frappes, iced coffee and bubble tea for the days chai needs to be cold.', tag: ['COLD BAR', 'Frappes · Iced · Bubble tea'] },
-    { img: 'combo.webp', title: 'Loaded Bites', text: 'Crispy zinger burgers, loaded fries and meals made for sharing.', tag: ['COMBOS', 'Burgers · Fries · Meals'] },
-    { img: 'burger-tray.webp', title: 'Hygiene First', text: 'Kitchens are sanitized hourly and our staff follow strict health protocols.', tag: ['HYGIENE POLICY', 'Kitchens sanitized hourly'], pill: 'HYGIENE' },
-    { img: 'chai-snack.webp', title: 'Your Lé Chai Moment', text: 'A luxury café space built for conversations, quick hangouts and memorable bites.', tag: ['THE EXPERIENCE', 'Luxury feel, everyday prices'] }
+    { img: 'j1-spices.webp', title: 'Premium Leaves & Whole Spices', text: 'Strong tea leaves with cardamom, cinnamon and star anise. Only what a real chai needs.', tag: ['HANDPICKED', 'Real spices, no shortcuts'] },
+    { img: 'j2-brewing.webp', title: 'Brewed Slow, Poured Hot', text: 'Every cup is brewed fresh on order for that deep colour and rich aroma.', tag: ['FRESHLY BREWED', 'Made to order, every time'] },
+    { img: 'j3-pazhampori.webp', title: 'Malabar Classics', text: 'Golden pazham pori with hot chai, the way it was always meant to be enjoyed.', tag: ['AUTHENTIC', 'Traditional Malabar snacks'] },
+    { img: 'j4-snacks.webp', title: 'Perfect Pairings', text: 'Crispy samosas, cutlets and hot chai. Some combinations never fail.', tag: ['PAIRINGS', 'Chai + crispy bites'] },
+    { img: 'j5-cold-bar.webp', title: 'Chilled Creations', text: 'Chocolate, caramel and taro bubble tea for the days chai needs to be cold.', tag: ['COLD BAR', 'Frappes · Bubble tea'] },
+    { img: 'j6-combo.webp', title: 'Loaded Bites', text: 'Crispy zinger burgers, golden fries and meals made for sharing.', tag: ['COMBOS', 'Burgers · Fries · Meals'] },
+    { img: 'j7-kitchen.webp', title: 'Hygiene First', text: 'Kitchens are sanitized hourly and our staff follow strict health protocols.', tag: ['HYGIENE POLICY', 'Kitchens sanitized hourly'], pill: 'HYGIENE' },
+    { img: 'j8-cafe.webp', title: 'Your Lé Chai Moment', text: 'A luxury café space built for conversations, quick hangouts and memorable bites.', tag: ['THE EXPERIENCE', 'Luxury feel, everyday prices'] }
   ];
   const track = $('#jrTrack'), dots = $('#jrDots'), cap = $('#jrCaption');
   const shield = '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
@@ -201,7 +201,6 @@
     ['Hazelnut Chocolate Frappe', 170, 'm-choc-frappe.webp', 'Cold Coffee'],
     ['Caramel Frappe', 160, 'm-caramel-frappe.webp', 'Cold Coffee'],
     ['Zinger Burger', 160, 'm-zinger.webp', 'Burgers'],
-    ['Overloaded Chicken French Fries', 220, 'm-loaded-fries.webp', 'Starters'],
     ['Classic Chicken Burger', 120, 'm-classic-burger.webp', 'Burgers'],
     ['French Fries', 100, 'm-fries.webp', 'Starters']
   ];
