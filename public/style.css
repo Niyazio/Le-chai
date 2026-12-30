@@ -169,7 +169,7 @@ h1.h{font-size:clamp(44px,6vw,84px)}
 @media(max-width:760px){.tvb{height:68vh}}
 
 /* walk-in scene */
-.film{height:760vh;background:#080303}.film .stage{background:#080303;color:#fff}.pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film #cv{opacity:0;transition:opacity .7s}.film.live #cv{opacity:1}.film.flat{height:100svh}.film.flat #cv{display:none}
+.film{height:760vh;background:#080303}.film .stage{background:#080303;color:#fff}.pst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film #cv{opacity:0;transition:opacity .7s}.film.live #cv{opacity:1}.film.flat{height:420vh}.film.flat #cv{display:none}.pst{position:absolute;inset:0;overflow:hidden}.pst img{will-change:transform,opacity;transform-origin:51% 62%}.pst img+img{opacity:0;transform-origin:50% 60%}
 .shd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(8,3,3,.86),rgba(8,3,3,.42) 30%,transparent 56%),linear-gradient(180deg,rgba(8,3,3,.6),transparent 16%)}
 .ov{position:absolute;left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));bottom:clamp(38px,7.5vh,84px);max-width:min(860px,calc(100vw - 2*var(--pad)));will-change:opacity,transform}.ov+.ov{opacity:0;visibility:hidden}
 .ov h1,.ov h2{font-size:clamp(46px,6.6vw,100px);text-shadow:0 2px 30px rgba(8,3,3,.5)}.ov p{margin-top:16px;font-size:clamp(18px,1.6vw,23px);line-height:1.4;color:#f1e6e0;max-width:30em;text-shadow:0 1px 16px rgba(8,3,3,.7)}.ov .bs{margin-top:24px}.bg{background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}.bg:hover{background:#fff;color:#000}
@@ -179,3 +179,6 @@ h1.h{font-size:clamp(44px,6vw,84px)}
 .mt img{mix-blend-mode:normal;height:100%;object-fit:cover}
 
 @media(min-width:701px){.shd{background:linear-gradient(90deg,rgba(8,3,3,.62),transparent 48%),linear-gradient(0deg,rgba(8,3,3,.72),transparent 42%),linear-gradient(180deg,rgba(8,3,3,.55),transparent 15%)}.ov.tb{max-width:min(25vw,400px);bottom:auto;top:50%;margin-top:-1.8em}.ov.tb h2{font-size:clamp(36px,4.5vw,78px)}.ov.tb p{font-size:18px;max-width:14em}.ov.tb{translate:0 -50%;margin:0}}
+
+@media(max-width:700px){.pst img{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.pst img:nth-child(3){object-position:45% 0}.film.live .pst{visibility:hidden}}
+@media(max-width:700px){.ov p{max-width:calc(100% - 78px)}.ov:first-of-type p{max-width:none}}

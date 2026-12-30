@@ -11,10 +11,10 @@ const nav=$('.nav');
 if($('.film')){const film=$('.film'),OV=$$('.ov').map(e=>[e,+e.dataset.a,+e.dataset.b]);const lay=(el,o,y)=>{el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';el.style.transform=`translateY(${y}px)`};
 // statement words
 const say=$('.say p');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const ws=$$('span',say);if(RM)say.parentNode.parentNode.classList.add('no');
-const tvb=$('.tvb');
+const tvb=$('.tvb');let FL=null;
 const tick=()=>{const y=scrollY;nav.classList.toggle('on',y>12);
  const r=film.getBoundingClientRect(),Hh=innerHeight;nav.classList.toggle('dk',r.bottom>70);
- if(!RM){if(r.bottom>0){const p=window.LCP??cl(-r.top/(r.height-Hh));for(const[e,a,b]of OV){const i=a?ss(cl((p-a)/.035)):1,o=b>1?0:ss(cl((p-b)/.035));lay(e,i*(1-o),34*(1-i)-44*o)}}
+ if(!RM){if(r.bottom>0){const p=window.LCP??cl(-r.top/(r.height-Hh));if(film.classList.contains('flat')){if(!FL){FL=[...['j8-cafe','j6-combo'].map(n=>{const i=new Image;i.src='img/'+n+'.webp';i.alt='';$('.pst').append(i);return i})];FL.unshift($('.pst img'))}[[-1,.3],[.24,.62],[.56,2]].forEach(([x,y],k)=>{const i=k?ss(cl((p-x)/.08)):1,z=cl((p-x)/(Math.min(y,1)-x+.08));FL[k].style.opacity=i;FL[k].style.transform=`scale(${1+(k<2?.55:.12)*(k?z:cl(p/.32))})`})}for(const[e,a,b]of OV){const i=a?ss(cl((p-a)/.035)):1,o=b>1?0:ss(cl((p-b)/.035));lay(e,i*(1-o),34*(1-i)-44*o)}}
   const s=say.getBoundingClientRect();if(s.top<innerHeight&&s.bottom>0){const q=cl((innerHeight*.84-s.top)/(s.height+innerHeight*.3));ws.forEach((w,i)=>w.style.opacity=.14+.86*cl(q*(ws.length+4)-i,0,1))}}
  const tv=tvb.getBoundingClientRect();if(!RM&&tv.top<innerHeight&&tv.bottom>0){const q=1-ss(cl((innerHeight-tv.top)/(innerHeight*.75)));tvb.style.setProperty('--in',q*Math.min(innerWidth*.12,170)+'px');tvb.style.setProperty('--rd',q*44+'px')}
  requestAnimationFrame(tick)};tick()}else addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>12),{passive:true});
