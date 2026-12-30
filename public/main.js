@@ -7,25 +7,14 @@ const mb=$('#mb'),menu=o=>{D.body.classList.toggle('open',o);mb.setAttribute('ar
 const lock=o=>{D.body.style.overflow=o?'hidden':'';L&&(o?L.stop():L.start())};mb.onclick=()=>menu(!D.body.classList.contains('open'));
 
 const nav=$('.nav');
-// scroll film
-if($('.film')){const film=$('.film'),cv=$('#cv'),cx=cv.getContext('2d'),N=+film.dataset.n,F=[],l1=$('#l1'),l2=$('#l2');let W,Hh,dp,cur=0,last=-1;
-const src=i=>`film/${String(i).padStart(2,'0')}.webp`;
-const load=i=>new Promise(r=>{if(F[i])return r();const im=new Image;im.onload=()=>{F[i]=im;if(i===Math.round(cur)||last<0)paint(true);r()};im.onerror=r;im.src=src(i)});
-const size=()=>{dp=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dp;cv.height=Hh*dp;cx.setTransform(dp,0,0,dp,0,0);cx.imageSmoothingQuality='high';paint(true)};
-const lerpK=(t,p)=>{for(let i=1;i<p.length;i++)if(t<=p[i][0]){const[a,x]=p[i-1],[b,y]=p[i];return x+(y-x)*ss((t-a)/(b-a))}return p.at(-1)[1]};
-function paint(f){let i=Math.round(cur);if(!f&&i===last)return;let k=i;while(k>0&&!F[k])k--;const im=F[k];if(!im)return;last=F[i]?i:-1;const t=i/(N-1),pt=W/Hh<1;
- const z=pt?lerpK(t,[[0,1.75],[.45,1.3],[.66,1.26],[1,1.44]]):Math.max(1,Math.min(1.12,Hh*1.6/W)),w=W*z,h=w/1.6,x=(W-w)/2,y=pt?Hh*lerpK(t,[[0,.69],[.38,.54],[.66,.54],[1,.6]])-h*lerpK(t,[[0,.68],[.38,.56],[.66,.58],[1,.69]]):(Hh-h)/2+Hh*lerpK(t,[[0,.035],[.18,0],[1,0]]);
- cx.fillStyle='#fff';cx.fillRect(0,0,W,Hh);cx.drawImage(im,x,y,w,h);
- const g=(y0,y1)=>{const q=cx.createLinearGradient(0,y0,0,y1);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(1,'#fff');cx.fillStyle=q;cx.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0)+1)};
- const b=Math.min(Hh,y+h);g(b-(pt?Math.min(h*.09,70):64),b);if(y>0)g(y+h*.14,y)}
-if(RM){load(0).then(()=>load(N-1)).then(()=>{cur=0;paint(true)})}else{load(0).then(async()=>{for(const s of[6,3,1])await Promise.all(Array.from({length:N},(_,i)=>i).filter(i=>i%s===0||i===N-1).map(load))})}
-new ResizeObserver(size).observe(cv);size();
-const lay=(el,o,y)=>{el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';el.style.transform=`translateY(${y}px)`};
+// words over the walk-in scene
+if($('.film')){const film=$('.film'),OV=$$('.ov').map(e=>[e,+e.dataset.a,+e.dataset.b]);const lay=(el,o,y)=>{el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';el.style.transform=`translateY(${y}px)`};
 // statement words
 const say=$('.say p');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const ws=$$('span',say);if(RM)say.parentNode.parentNode.classList.add('no');
-const tvb=$('.tvb'),cap=$('#cap'),CP=[[.16,'Floor and walls'],[.32,'The sign'],[.46,'Counter and kitchen'],[.62,'Seats, lights and plants'],[.8,'']];let tgt=0,ck='';
+const tvb=$('.tvb');
 const tick=()=>{const y=scrollY;nav.classList.toggle('on',y>12);
- if(!RM){const r=film.getBoundingClientRect(),p=cl(-r.top/(r.height-Hh));tgt=cl(p/.92)*(N-1);cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.02)cur=tgt;if(r.bottom>0){paint();const a=cl(p/.13);lay(l1,1-a,-50*a);const b=ss(cl((p-.74)/.14));lay(l2,b,34*(1-b));let c='';if(p>.13)for(const[k,x]of CP)if(cur/(N-1)>=k-.02)c=x;if(c!==ck){ck=c;cap.classList.toggle('on',!!c);if(c)cap.textContent=c}}
+ const r=film.getBoundingClientRect(),Hh=innerHeight;nav.classList.toggle('dk',r.bottom>70);
+ if(!RM){if(r.bottom>0){const p=window.LCP??cl(-r.top/(r.height-Hh));for(const[e,a,b]of OV){const i=a?ss(cl((p-a)/.035)):1,o=b>1?0:ss(cl((p-b)/.035));lay(e,i*(1-o),34*(1-i)-44*o)}}
   const s=say.getBoundingClientRect();if(s.top<innerHeight&&s.bottom>0){const q=cl((innerHeight*.84-s.top)/(s.height+innerHeight*.3));ws.forEach((w,i)=>w.style.opacity=.14+.86*cl(q*(ws.length+4)-i,0,1))}}
  const tv=tvb.getBoundingClientRect();if(!RM&&tv.top<innerHeight&&tv.bottom>0){const q=1-ss(cl((innerHeight-tv.top)/(innerHeight*.75)));tvb.style.setProperty('--in',q*Math.min(innerWidth*.12,170)+'px');tvb.style.setProperty('--rd',q*44+'px')}
  requestAnimationFrame(tick)};tick()}else addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>12),{passive:true});
