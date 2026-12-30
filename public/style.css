@@ -182,3 +182,6 @@ h1.h{font-size:clamp(44px,6vw,84px)}
 
 @media(max-width:700px){.pst img{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.pst img:nth-child(3){object-position:45% 0}.film.live .pst{visibility:hidden}}
 @media(max-width:700px){.ov p{max-width:calc(100% - 78px)}.ov:first-of-type p{max-width:none}}
+
+.film{height:980vh}@media(max-width:700px){.film{height:820vh}.pst img{height:100%!important;object-position:50% 50%!important;-webkit-mask:none!important;mask:none!important}.pst img+img{object-position:50% 50%!important}.shd{background:linear-gradient(0deg,rgba(6,2,2,.92),rgba(6,2,2,.5) 26%,transparent 46%),linear-gradient(180deg,rgba(6,2,2,.55),transparent 13%)}}
+@media(min-width:701px){.shd{background:linear-gradient(0deg,rgba(6,2,2,.74),transparent 40%),linear-gradient(90deg,rgba(6,2,2,.42),transparent 42%),linear-gradient(180deg,rgba(6,2,2,.5),transparent 14%)}}
